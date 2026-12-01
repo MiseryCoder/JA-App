@@ -79,11 +79,18 @@ class SyncManager(
 
     /**
      * Runs a sync, one at a time. What went wrong is kept in [SyncPreferences.lastError] and thrown.
+     *
+     * @param checkOnly only sync if another device uploaded something or something changed here since the last
+     * sync. Finding that out takes one request, without backing up the library.
      */
-    suspend fun sync() {
+    suspend fun sync(checkOnly: Boolean = false) {
         mutex.withLock {
             withContext(Dispatchers.IO) {
+                if (checkOnly && !hasSomethingToSync()) return@withContext
+
                 val startedAt = System.currentTimeMillis()
+                // Cleared before the backup is made, so a change made while this runs is uploaded next time
+                preferences.pendingLocalChanges.set(false)
                 try {
                     showProgress()
                     workDir.deleteRecursively()
@@ -101,6 +108,8 @@ class SyncManager(
                     preferences.lastSyncTimestamp.set(Clock.System.now().toEpochMilliseconds())
                     preferences.lastError.set("")
                 } catch (e: Exception) {
+                    // What changed here may not have been uploaded
+                    preferences.pendingLocalChanges.set(true)
                     if (e is CancellationException) throw e
                     preferences.lastError.set(e.message ?: e.toString())
                     throw e
@@ -115,6 +124,22 @@ class SyncManager(
                     workDir.deleteRecursively()
                 }
             }
+        }
+    }
+
+    /**
+     * Whether a sync would do anything: something changed here, or the file in Drive isn't the one this device
+     * last left there. A failed look counts as nothing, to be tried again at the next check.
+     */
+    private suspend fun hasSomethingToSync(): Boolean {
+        if (preferences.pendingLocalChanges.get()) return true
+        return try {
+            val remote = drive.findFile(auth.getAccessToken(), SYNC_FILE_NAME)
+            remote != null && remote.md5 != preferences.lastSyncedChecksum.get()
+        } catch (e: Exception) {
+            if (e is CancellationException) throw e
+            logcat(LogPriority.WARN, e) { "Couldn't check Google Drive for changes" }
+            false
         }
     }
 

@@ -7,6 +7,7 @@ import androidx.work.ExistingWorkPolicy
 import androidx.work.NetworkType
 import androidx.work.OneTimeWorkRequestBuilder
 import androidx.work.WorkerParameters
+import androidx.work.workDataOf
 import dev.zacsweers.metro.Inject
 import eu.kanade.tachiyomi.data.backup.restore.BackupRestoreWorker
 import eu.kanade.tachiyomi.util.system.isRunning
@@ -39,7 +40,7 @@ class SyncWorker(private val context: Context, workerParams: WorkerParameters) :
         if (BackupRestoreWorker.isRunning(context.workManager)) return Result.retry()
 
         return try {
-            syncManager.sync()
+            syncManager.sync(checkOnly = inputData.getBoolean(KEY_CHECK_ONLY, false))
             Result.success()
         } catch (e: Exception) {
             if (e is CancellationException) throw e
@@ -55,6 +56,14 @@ class SyncWorker(private val context: Context, workerParams: WorkerParameters) :
          */
         fun start(context: Context) {
             enqueue(context, ExistingWorkPolicy.KEEP)
+        }
+
+        /**
+         * Looks whether another device uploaded something and only syncs if so, or if something changed here.
+         * Left alone if a sync is already running or waiting.
+         */
+        fun check(context: Context) {
+            enqueue(context, ExistingWorkPolicy.KEEP, checkOnly = true)
         }
 
         /**
@@ -78,9 +87,10 @@ class SyncWorker(private val context: Context, workerParams: WorkerParameters) :
             context.workManager.cancelUniqueWork(TAG)
         }
 
-        private fun enqueue(context: Context, policy: ExistingWorkPolicy) {
+        private fun enqueue(context: Context, policy: ExistingWorkPolicy, checkOnly: Boolean = false) {
             val request = OneTimeWorkRequestBuilder<SyncWorker>()
                 .addTag(TAG)
+                .setInputData(workDataOf(KEY_CHECK_ONLY to checkOnly))
                 .setConstraints(Constraints(requiredNetworkType = NetworkType.CONNECTED))
                 .build()
             context.workManager.enqueueUniqueWork(TAG, policy, request)
@@ -89,5 +99,7 @@ class SyncWorker(private val context: Context, workerParams: WorkerParameters) :
 }
 
 private const val TAG = "GoogleDriveSync"
+
+private const val KEY_CHECK_ONLY = "check_only"
 
 private const val MAX_RETRIES = 3

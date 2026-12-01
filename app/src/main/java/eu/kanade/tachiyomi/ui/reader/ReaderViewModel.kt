@@ -34,6 +34,7 @@ import eu.kanade.tachiyomi.data.download.model.Download
 import eu.kanade.tachiyomi.data.saver.Image
 import eu.kanade.tachiyomi.data.saver.ImageSaver
 import eu.kanade.tachiyomi.data.saver.Location
+import eu.kanade.tachiyomi.data.sync.SyncTrigger
 import eu.kanade.tachiyomi.source.Source
 import eu.kanade.tachiyomi.source.model.Page
 import eu.kanade.tachiyomi.source.online.HttpSource
@@ -131,6 +132,7 @@ class ReaderViewModel(
     private val coverCache: CoverCache,
     private val chapterCache: ChapterCache,
     private val downloadCache: DownloadCache,
+    private val syncTrigger: SyncTrigger,
 ) : ViewModel() {
 
     @AssistedFactory
@@ -708,6 +710,7 @@ class ReaderViewModel(
                         lastPageRead = chapter.lastPageRead
                     },
                 )
+                syncTrigger.onLocalChange()
             }
         }
     }
@@ -761,6 +764,7 @@ class ReaderViewModel(
             chapterReadStartTime = null
 
             upsertHistory.await(HistoryUpdate(chapterId, endTime, sessionReadDuration))
+            syncTrigger.onLocalChange()
         }
     }
 
@@ -816,6 +820,7 @@ class ReaderViewModel(
                     bookmark = bookmarked
                 },
             )
+            syncTrigger.onLocalChange()
         }
 
         mutableState.update {

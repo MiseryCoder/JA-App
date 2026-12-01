@@ -1,6 +1,7 @@
 package eu.kanade.domain.manga.interactor
 
 import dev.zacsweers.metro.Inject
+import eu.kanade.tachiyomi.data.sync.SyncTrigger
 import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toLocalDateTime
@@ -15,6 +16,7 @@ import kotlin.time.Instant
 class UpdateManga(
     private val mangaRepository: MangaRepository,
     private val fetchInterval: FetchInterval,
+    private val syncTrigger: SyncTrigger,
 ) {
 
     suspend fun await(mangaUpdate: MangaUpdate): Boolean {
@@ -66,6 +68,9 @@ class UpdateManga(
             true -> MangaUpdate(mangaId) { favoriteAt = Clock.System.now() }
             false -> MangaUpdate(mangaId) { favoriteAt = null }
         }
-        return mangaRepository.update(update)
+        return mangaRepository.update(update).also { updated ->
+            // Adding to or removing from the library goes to the other devices too
+            if (updated) syncTrigger.onLocalChange()
+        }
     }
 }

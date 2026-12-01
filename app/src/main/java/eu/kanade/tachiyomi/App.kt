@@ -41,6 +41,7 @@ import eu.kanade.tachiyomi.data.coil.MangaCoverKeyer
 import eu.kanade.tachiyomi.data.coil.MangaKeyer
 import eu.kanade.tachiyomi.data.notification.Notifications
 import eu.kanade.tachiyomi.data.sync.SyncPreferences
+import eu.kanade.tachiyomi.data.sync.SyncTrigger
 import eu.kanade.tachiyomi.data.sync.SyncWorker
 import eu.kanade.tachiyomi.extension.ExtensionManager
 import eu.kanade.tachiyomi.network.NetworkHelper
@@ -99,6 +100,9 @@ class App : Application(), DefaultLifecycleObserver, SingletonImageLoader.Factor
     @Inject private lateinit var uiPreferences: UiPreferences
 
     @Inject private lateinit var syncPreferences: SyncPreferences
+
+    // Uploads what's read while the app is open and looks for what other devices uploaded
+    @Inject private lateinit var syncTrigger: SyncTrigger
 
     // Lazy: only the image loader uses these, and process starts without UI (workers, receivers) never build it
     @Inject private lateinit var coverCache: Lazy<CoverCache>
@@ -281,10 +285,13 @@ class App : Application(), DefaultLifecycleObserver, SingletonImageLoader.Factor
         if (syncPreferences.enabled.get()) {
             SyncWorker.start(this)
         }
+        syncTrigger.onForeground()
     }
 
     override fun onStop(owner: LifecycleOwner) {
         SecureActivityDelegate.onApplicationStopped(this)
+
+        syncTrigger.onBackground()
 
         // Upload what was read in this session
         if (syncPreferences.enabled.get()) {

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ~ Colors for the JA theme
+  ~
+  ~ Key colors:
+  ~ Primary #A795FF
+  ~ Tertiary #7DD3C0
+  ~ Neutral #0E0E12
+-->
+<resources>
+    <color name="ja_primary">#A795FF</color>
+    <color name="ja_onPrimary">#120F24</color>
+    <color name="ja_primaryContainer">#2A2547</color>
+    <color name="ja_onPrimaryContainer">#E2DBFF</color>
+    <color name="ja_secondary">#A795FF</color>
+    <color name="ja_onSecondary">#120F24</color>
+    <color name="ja_secondaryContainer">#2A2547</color>
+    <color name="ja_onSecondaryContainer">#D3CAFF</color>
+    <color name="ja_tertiary">#7DD3C0</color>
+    <color name="ja_onTertiary">#00382E</color>
+    <color name="ja_tertiaryContainer">#0F4F43</color>
+    <color name="ja_onTertiaryContainer">#A8F0DE</color>
+    <color name="ja_error">#FF8A80</color>
+    <color name="ja_onError">#3A0A07</color>
+    <color name="ja_errorContainer">#3A2224</color>
+    <color name="ja_onErrorContainer">#FFB3AC</color>
+    <color name="ja_background">#0E0E12</color>
+    <color name="ja_onBackground">#EDEDF2</color>
+    <color name="ja_surface">#0E0E12</color>
+    <color name="ja_onSurface">#EDEDF2</color>
+    <color name="ja_surfaceVariant">#18181F</color>
+    <color name="ja_onSurfaceVariant">#A3A3B2</color>
+    <color name="ja_outline">#5A5A68</color>
+    <color name="ja_outlineVariant">#2C2C37</color>
+    <color name="ja_scrim">#000000</color>
+    <color name="ja_inverseSurface">#EDEDF2</color>
+    <color name="ja_inverseOnSurface">#18181F</color>
+    <color name="ja_inversePrimary">#5B47C9</color>
+    <color name="ja_surfaceDim">#0E0E12</color>
+    <color name="ja_surfaceBright">#2C2C37</color>
+    <color name="ja_surfaceContainerLowest">#0B0B0E</color>
+    <color name="ja_surfaceContainerLow">#15151B</color>
+    <color name="ja_surfaceContainer">#18181F</color>
+    <color name="ja_surfaceContainerHigh">#1E1E26</color>
+    <color name="ja_surfaceContainerHighest">#26262F</color>
+</resources>

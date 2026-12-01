@@ -59,6 +59,15 @@ class SyncPreferences(
     )
 
     /**
+     * Whether something was read or changed here since the last sync uploaded, so a check for what other devices
+     * uploaded runs a full sync instead.
+     */
+    val pendingLocalChanges: Preference<Boolean> = preferenceStore.getBoolean(
+        Preference.appStateKey("drive_sync_pending_changes"),
+        false,
+    )
+
+    /**
      * Message of what went wrong in the last sync, or empty if it succeeded.
      */
     val lastError: Preference<String> = preferenceStore.getString(
