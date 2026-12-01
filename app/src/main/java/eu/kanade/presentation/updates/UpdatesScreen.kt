@@ -1,14 +1,24 @@
 package eu.kanade.presentation.updates
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.material3.Button
+import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBarScrollBehavior
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -16,13 +26,18 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.util.fastAll
 import androidx.compose.ui.util.fastAny
 import eu.kanade.presentation.components.AppBar
 import eu.kanade.presentation.components.AppBarActions
+import eu.kanade.presentation.components.JaCard
 import eu.kanade.presentation.manga.components.ChapterDownloadAction
 import eu.kanade.presentation.manga.components.MangaBottomActionMenu
+import eu.kanade.presentation.util.relativeTimeSpanString
 import eu.kanade.tachiyomi.data.download.model.Download
 import eu.kanade.tachiyomi.ui.updates.UpdatesItem
 import eu.kanade.tachiyomi.ui.updates.UpdatesViewModel
@@ -31,6 +46,7 @@ import kotlinx.coroutines.launch
 import kotlinx.datetime.LocalDate
 import mihon.icons.materialsymbols.MaterialSymbols
 import mihon.icons.materialsymbols.rounded.CalendarMonth
+import mihon.icons.materialsymbols.rounded.Download
 import mihon.icons.materialsymbols.rounded.FilterList
 import mihon.icons.materialsymbols.rounded.FlipToBack
 import mihon.icons.materialsymbols.rounded.Refresh
@@ -134,7 +150,26 @@ fun UpdateScreen(
                         FastScrollLazyColumn(
                             contentPadding = contentPadding,
                         ) {
-                            updatesLastUpdatedItem(lastUpdated)
+                            item(key = "updates-summary") {
+                                UpdatesSummaryCard(
+                                    unreadCount = state.items.count { !it.update.read },
+                                    lastUpdated = lastUpdated,
+                                    onRefresh = { scope.launch { onUpdateLibrary() } },
+                                    onDownloadAll = {
+                                        onDownloadChapter(
+                                            state.items.filter {
+                                                !it.update.read &&
+                                                    it.downloadStateProvider() == Download.State.NOT_DOWNLOADED
+                                            },
+                                            ChapterDownloadAction.START,
+                                        )
+                                    },
+                                    onMarkAllRead = {
+                                        onMultiMarkAsReadClicked(state.items.filter { !it.update.read }, true)
+                                    },
+                                    modifier = Modifier.animateItem(fadeInSpec = null, fadeOutSpec = null),
+                                )
+                            }
 
                             updatesUiItems(
                                 uiModels = state.getUiModel(),
@@ -147,6 +182,72 @@ fun UpdateScreen(
                         }
                     }
                 }
+            }
+        }
+    }
+}
+
+/**
+ * Opens the list: how many chapters are waiting, when the library was last checked, and actions for all of them.
+ */
+@Composable
+private fun UpdatesSummaryCard(
+    unreadCount: Int,
+    lastUpdated: Long,
+    onRefresh: () -> Unit,
+    onDownloadAll: () -> Unit,
+    onMarkAllRead: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    JaCard(modifier = modifier.fillMaxWidth()) {
+        Row(verticalAlignment = Alignment.Top) {
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = unreadCount.toString(),
+                    style = MaterialTheme.typography.displaySmall,
+                    fontWeight = FontWeight.Bold,
+                )
+                Text(
+                    text = stringResource(MR.strings.updates_summary_unread),
+                    style = MaterialTheme.typography.bodyMedium,
+                )
+            }
+            OutlinedButton(
+                onClick = onRefresh,
+                contentPadding = PaddingValues(horizontal = 12.dp),
+            ) {
+                Icon(
+                    imageVector = MaterialSymbols.Rounded.Refresh,
+                    contentDescription = null,
+                    modifier = Modifier.size(16.dp),
+                )
+                Spacer(modifier = Modifier.width(6.dp))
+                Text(
+                    text = stringResource(MR.strings.updates_checked_ago, relativeTimeSpanString(lastUpdated)),
+                    style = MaterialTheme.typography.labelMedium,
+                )
+            }
+        }
+        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            Button(
+                onClick = onDownloadAll,
+                enabled = unreadCount > 0,
+                modifier = Modifier.weight(1f),
+            ) {
+                Icon(
+                    imageVector = MaterialSymbols.Rounded.Download,
+                    contentDescription = null,
+                    modifier = Modifier.size(18.dp),
+                )
+                Spacer(modifier = Modifier.width(8.dp))
+                Text(text = stringResource(MR.strings.action_download_all))
+            }
+            OutlinedButton(
+                onClick = onMarkAllRead,
+                enabled = unreadCount > 0,
+                modifier = Modifier.weight(1f),
+            ) {
+                Text(text = stringResource(MR.strings.action_mark_all_read))
             }
         }
     }

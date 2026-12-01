@@ -1,29 +1,42 @@
 package eu.kanade.presentation.browse
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import eu.kanade.presentation.browse.components.BaseSourceItem
+import eu.kanade.presentation.components.JaCard
+import eu.kanade.presentation.components.JaIconTile
+import eu.kanade.presentation.util.relativeTimeSpanString
 import eu.kanade.tachiyomi.ui.browse.source.SourcesViewModel
 import eu.kanade.tachiyomi.ui.browse.source.browse.BrowseSourceViewModel.Listing
 import eu.kanade.tachiyomi.util.system.LocaleHelper
 import mihon.feature.sourcehealth.SourceHealth
 import mihon.feature.sourcehealth.SourceHealthBadge
+import mihon.feature.sourcehealth.color
+import mihon.icons.materialsymbols.rounded.QueryStats
 import mihon.icons.materialsymbols.MaterialSymbols
 import mihon.icons.materialsymbols.rounded.Keep
 import mihon.icons.materialsymbols.roundedfilled.Keep
@@ -49,6 +62,8 @@ fun SourcesScreen(
     onClickItem: (Source, Listing) -> Unit,
     onClickPin: (Source) -> Unit,
     onLongClickItem: (Source) -> Unit,
+    onClickHealth: () -> Unit = {},
+    onCheckAllHealth: () -> Unit = {},
 ) {
     when {
         state.isLoading -> LoadingScreen(Modifier.padding(contentPadding))
@@ -60,6 +75,14 @@ fun SourcesScreen(
             ScrollbarLazyColumn(
                 contentPadding = contentPadding + topSmallPaddingValues,
             ) {
+                item(key = "source-health-summary", contentType = "health") {
+                    SourceHealthSummaryCard(
+                        items = state.items,
+                        onClick = onClickHealth,
+                        onCheckAll = onCheckAllHealth,
+                        modifier = Modifier.animateItem(),
+                    )
+                }
                 items(
                     items = state.items,
                     contentType = {
@@ -94,6 +117,90 @@ fun SourcesScreen(
                     }
                 }
             }
+        }
+    }
+}
+
+/**
+ * How the sources shown here did in their last health check, as one bar, with a way to check them again.
+ */
+@Composable
+private fun SourceHealthSummaryCard(
+    items: List<SourceUiModel>,
+    onClick: () -> Unit,
+    onCheckAll: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val sources = items.filterIsInstance<SourceUiModel.Item>()
+        .filterNot { it.source.isLocal() }
+        .distinctBy { it.source.id }
+    val counts = SourceHealth.Status.entries.associateWith { status -> sources.count { it.health?.status == status } }
+    val unchecked = sources.count { it.health == null }
+    val lastChecked = sources.mapNotNull { it.health?.checkedAt }.maxOrNull()
+
+    JaCard(modifier = modifier, onClick = onClick) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            JaIconTile(icon = MaterialSymbols.Rounded.QueryStats)
+            Column(
+                modifier = Modifier
+                    .weight(1f)
+                    .padding(horizontal = MaterialTheme.padding.small),
+            ) {
+                Text(text = stringResource(MR.strings.source_health), style = MaterialTheme.typography.titleSmall)
+                Text(
+                    text = if (lastChecked != null) {
+                        stringResource(MR.strings.source_health_checked_at, relativeTimeSpanString(lastChecked))
+                    } else {
+                        stringResource(MR.strings.source_health_unchecked)
+                    },
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+            OutlinedButton(onClick = onCheckAll) {
+                Text(text = stringResource(MR.strings.source_health_check_all_short))
+            }
+        }
+        if (lastChecked != null) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(8.dp),
+                horizontalArrangement = Arrangement.spacedBy(3.dp),
+            ) {
+                SourceHealth.Status.entries.forEach { status ->
+                    val count = counts[status] ?: 0
+                    if (count > 0) {
+                        Row(
+                            modifier = Modifier
+                                .weight(count.toFloat())
+                                .height(8.dp)
+                                .clip(RoundedCornerShape(4.dp))
+                                .background(status.color()),
+                        ) {}
+                    }
+                }
+                if (unchecked > 0) {
+                    Row(
+                        modifier = Modifier
+                            .weight(unchecked.toFloat())
+                            .height(8.dp)
+                            .clip(RoundedCornerShape(4.dp))
+                            .background(MaterialTheme.colorScheme.outlineVariant),
+                    ) {}
+                }
+            }
+            Text(
+                text = stringResource(
+                    MR.strings.source_health_summary,
+                    counts[SourceHealth.Status.WORKING] ?: 0,
+                    counts[SourceHealth.Status.SLOW] ?: 0,
+                    counts[SourceHealth.Status.BROKEN] ?: 0,
+                    unchecked,
+                ),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
         }
     }
 }

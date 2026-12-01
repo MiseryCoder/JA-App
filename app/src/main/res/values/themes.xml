@@ -211,6 +211,46 @@
         <item name="colorSurfaceContainerLowest">@color/greenapple_surfaceContainerLowest</item>
     </style>
 
+    <!--== JA Theme ==-->
+    <style name="Theme.Tachiyomi.Ja">
+        <!-- Theme Colors -->
+        <item name="colorPrimary">@color/ja_primary</item>
+        <item name="colorOnPrimary">@color/ja_onPrimary</item>
+        <item name="colorPrimaryContainer">@color/ja_primaryContainer</item>
+        <item name="colorOnPrimaryContainer">@color/ja_onPrimaryContainer</item>
+        <item name="colorPrimaryInverse">@color/ja_inversePrimary</item>
+        <item name="colorSecondary">@color/ja_secondary</item>
+        <item name="colorOnSecondary">@color/ja_onSecondary</item>
+        <item name="colorSecondaryContainer">@color/ja_secondaryContainer</item>
+        <item name="colorOnSecondaryContainer">@color/ja_onSecondaryContainer</item>
+        <item name="colorTertiary">@color/ja_tertiary</item>
+        <item name="colorOnTertiary">@color/ja_onTertiary</item>
+        <item name="colorTertiaryContainer">@color/ja_tertiaryContainer</item>
+        <item name="colorOnTertiaryContainer">@color/ja_onTertiaryContainer</item>
+        <item name="android:colorBackground">@color/ja_background</item>
+        <item name="colorOnBackground">@color/ja_onBackground</item>
+        <item name="colorSurface">@color/ja_surface</item>
+        <item name="colorOnSurface">@color/ja_onSurface</item>
+        <item name="colorSurfaceVariant">@color/ja_surfaceVariant</item>
+        <item name="colorOnSurfaceVariant">@color/ja_onSurfaceVariant</item>
+        <item name="colorSurfaceInverse">@color/ja_inverseSurface</item>
+        <item name="colorOnSurfaceInverse">@color/ja_inverseOnSurface</item>
+        <item name="colorError">@color/ja_error</item>
+        <item name="colorOnError">@color/ja_onError</item>
+        <item name="colorErrorContainer">@color/ja_errorContainer</item>
+        <item name="colorOnErrorContainer">@color/ja_onErrorContainer</item>
+        <item name="colorOutline">@color/ja_outline</item>
+        <item name="colorOutlineVariant">@color/ja_outlineVariant</item>
+        <item name="scrimBackground">@color/ja_scrim</item>
+        <item name="colorSurfaceBright">@color/ja_surfaceBright</item>
+        <item name="colorSurfaceDim">@color/ja_surfaceDim</item>
+        <item name="colorSurfaceContainer">@color/ja_surfaceContainer</item>
+        <item name="colorSurfaceContainerHigh">@color/ja_surfaceContainerHigh</item>
+        <item name="colorSurfaceContainerHighest">@color/ja_surfaceContainerHighest</item>
+        <item name="colorSurfaceContainerLow">@color/ja_surfaceContainerLow</item>
+        <item name="colorSurfaceContainerLowest">@color/ja_surfaceContainerLowest</item>
+    </style>
+
     <!--== Lavender Theme ==-->
     <style name="Theme.Tachiyomi.Lavender">
         <!-- Theme Colors -->

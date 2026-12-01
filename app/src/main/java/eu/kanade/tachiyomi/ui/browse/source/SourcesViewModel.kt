@@ -42,7 +42,7 @@ class SourcesViewModel(
     private val getEnabledSources: GetEnabledSources,
     private val toggleSource: ToggleSource,
     private val toggleSourcePin: ToggleSourcePin,
-    sourceHealthChecker: SourceHealthChecker,
+    private val sourceHealthChecker: SourceHealthChecker,
     sourceRepository: SourceRepository,
 ) : ViewModel() {
 
@@ -120,6 +120,8 @@ class SourcesViewModel(
             )
         }
     }
+
+    fun checkAllSources() = sourceHealthChecker.checkAll()
 
     fun toggleSource(source: Source) {
         toggleSource.await(source)

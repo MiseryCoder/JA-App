@@ -1,14 +1,29 @@
 package eu.kanade.presentation.history
 
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.Button
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.tooling.preview.PreviewLightDark
@@ -17,16 +32,21 @@ import eu.kanade.domain.ui.UiPreferences
 import eu.kanade.presentation.components.AppBar
 import eu.kanade.presentation.components.AppBarActions
 import eu.kanade.presentation.components.AppBarTitle
+import eu.kanade.presentation.components.JaCard
 import eu.kanade.presentation.components.SearchToolbar
 import eu.kanade.presentation.components.relativeDateText
 import eu.kanade.presentation.history.components.HistoryItem
+import eu.kanade.presentation.manga.components.MangaCover
 import eu.kanade.presentation.theme.TachiyomiPreviewTheme
+import eu.kanade.presentation.util.formatChapterNumber
 import eu.kanade.presentation.util.rememberIs24HourSystem
 import eu.kanade.tachiyomi.ui.history.HistoryViewModel
+import eu.kanade.tachiyomi.util.lang.toTimestampString
 import kotlinx.datetime.LocalDate
 import mihon.app.di.appGraph
 import mihon.icons.materialsymbols.MaterialSymbols
 import mihon.icons.materialsymbols.rounded.DeleteSweep
+import mihon.icons.materialsymbols.roundedfilled.PlayArrow
 import tachiyomi.domain.history.model.HistoryWithRelations
 import tachiyomi.i18n.MR
 import tachiyomi.presentation.core.components.FastScrollLazyColumn
@@ -87,6 +107,7 @@ fun HistoryScreen(
             } else {
                 HistoryScreenContent(
                     history = it,
+                    showContinueCard = state.searchQuery.isNullOrEmpty(),
                     contentPadding = contentPadding,
                     onClickCover = { history -> onClickCover(history.mangaId) },
                     onClickResume = { history -> onClickResume(history.mangaId, history.chapterId) },
@@ -101,6 +122,7 @@ fun HistoryScreen(
 @Composable
 private fun HistoryScreenContent(
     history: List<HistoryUiModel>,
+    showContinueCard: Boolean,
     contentPadding: PaddingValues,
     onClickCover: (HistoryWithRelations) -> Unit,
     onClickResume: (HistoryWithRelations) -> Unit,
@@ -115,9 +137,23 @@ private fun HistoryScreenContent(
         UiPreferences.timeFormat(timeFormat, locale.platformLocale, is24HourSystem)
     }
 
+    val latest = remember(history) { history.firstNotNullOfOrNull { (it as? HistoryUiModel.Item)?.item } }
+
     FastScrollLazyColumn(
         contentPadding = contentPadding,
     ) {
+        if (showContinueCard && latest != null) {
+            item(key = "history-continue") {
+                HistoryContinueCard(
+                    history = latest,
+                    timeFormatter = timeFormatter,
+                    onClickCover = { onClickCover(latest) },
+                    onClickResume = { onClickResume(latest) },
+                    modifier = Modifier.animateItem(),
+                )
+            }
+        }
+
         items(
             items = history,
             key = { "history-${it.hashCode()}" },
@@ -146,6 +182,79 @@ private fun HistoryScreenContent(
                         onClickDelete = { onClickDelete(value) },
                         onClickFavorite = { onClickFavorite(value) },
                     )
+                }
+            }
+        }
+    }
+}
+
+/**
+ * The series read last, at the top of the history, with a button to carry on with it.
+ */
+@Composable
+private fun HistoryContinueCard(
+    history: HistoryWithRelations,
+    timeFormatter: java.time.format.DateTimeFormatter,
+    onClickCover: () -> Unit,
+    onClickResume: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    JaCard(modifier = modifier.fillMaxWidth()) {
+        Row(horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+            MangaCover.Book(
+                modifier = Modifier.height(132.dp),
+                data = history.coverData,
+                onClick = onClickCover,
+            )
+            Column(
+                modifier = Modifier
+                    .weight(1f)
+                    .height(132.dp),
+                verticalArrangement = Arrangement.SpaceBetween,
+            ) {
+                Column {
+                    Text(
+                        text = stringResource(MR.strings.history_continue_title),
+                        style = MaterialTheme.typography.labelMedium,
+                        color = MaterialTheme.colorScheme.primary,
+                    )
+                    Text(
+                        text = history.title,
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.Bold,
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.padding(top = 4.dp),
+                    )
+                    val readAt = remember(timeFormatter, history.readAt) {
+                        history.readAt?.toTimestampString(timeFormatter) ?: ""
+                    }
+                    Text(
+                        text = if (history.chapterNumber > -1) {
+                            stringResource(
+                                MR.strings.recent_manga_time,
+                                formatChapterNumber(history.chapterNumber),
+                                readAt,
+                            )
+                        } else {
+                            readAt
+                        },
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.padding(top = 2.dp),
+                    )
+                }
+                Button(
+                    onClick = onClickResume,
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    Icon(
+                        imageVector = MaterialSymbols.RoundedFilled.PlayArrow,
+                        contentDescription = null,
+                        modifier = Modifier.size(18.dp),
+                    )
+                    Spacer(modifier = Modifier.width(8.dp))
+                    Text(text = stringResource(MR.strings.history_continue_action))
                 }
             }
         }

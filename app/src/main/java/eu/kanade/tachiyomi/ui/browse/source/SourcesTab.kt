@@ -58,6 +58,11 @@ fun Screen.sourcesTab(): TabContent {
                 },
                 onClickPin = viewModel::togglePin,
                 onLongClickItem = viewModel::showSourceDialog,
+                onClickHealth = { navigator.push(SourceHealthScreen()) },
+                onCheckAllHealth = {
+                    viewModel.checkAllSources()
+                    navigator.push(SourceHealthScreen())
+                },
             )
 
             state.dialog?.let { dialog ->

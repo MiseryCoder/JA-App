@@ -941,6 +941,17 @@
     <string name="recommended_setup_failed">Couldn\'t load the recommended setup. Check your internet connection.</string>
     <string name="recommended_setup_share">Share my setup as the recommended one</string>
     <string name="recommended_setup_share_summary">Saves your extension stores and extensions as recommended-setup.json. Upload it to the app\'s GitHub repository and new users will be offered the same setup.</string>
+    <string name="theme_ja">JA</string>
+    <string name="updates_summary_unread">unread chapters</string>
+    <string name="updates_checked_ago">Checked %1$s</string>
+    <string name="action_download_all">Download all</string>
+    <string name="action_mark_all_read">Mark all read</string>
+    <string name="history_continue_title">Pick up where you left off</string>
+    <string name="history_continue_action">Continue reading</string>
+    <string name="source_health_check_all_short">Check all</string>
+    <string name="migration_missing_title">%1$d entries need a new source</string>
+    <string name="migration_missing_body">Their sources aren\'t installed. JA finds the best match on your other sources, and you check every match before anything moves.</string>
+    <string name="migration_missing_sources_review">Review &amp; migrate %1$d</string>
     <string name="source_health">Source health</string>
     <string name="source_health_info">Each source is checked the way you read: its popular list, a series\' chapters, a chapter\'s pages and the first image. Nothing is added to your library. Results are kept on this device only.</string>
     <string name="source_health_summary">%1$d working · %2$d slow · %3$d broken · %4$d not checked</string>
