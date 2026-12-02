@@ -17,13 +17,18 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.systemBarsPadding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Badge
 import androidx.compose.material3.BadgedBox
@@ -31,12 +36,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteDefaults
-import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteItem
-import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteScaffold
-import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteType
-import androidx.compose.material3.adaptive.navigationsuite.rememberNavigationSuiteScaffoldState
-import androidx.compose.material3.surfaceColorAtElevation
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
@@ -50,10 +49,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.util.fastForEach
@@ -61,8 +62,10 @@ import cafe.adriel.voyager.navigator.LocalNavigator
 import cafe.adriel.voyager.navigator.currentOrThrow
 import cafe.adriel.voyager.navigator.tab.LocalTabNavigator
 import cafe.adriel.voyager.navigator.tab.TabNavigator
+import eu.kanade.presentation.components.rememberSyncStatus
 import eu.kanade.presentation.util.Screen
 import eu.kanade.presentation.util.isTabletUi
+import eu.kanade.tachiyomi.R
 import eu.kanade.tachiyomi.ui.browse.BrowseTab
 import eu.kanade.tachiyomi.ui.download.DownloadQueueScreen
 import eu.kanade.tachiyomi.ui.history.HistoryTab
@@ -111,23 +114,11 @@ object HomeScreen : Screen() {
             // Provide usable navigator to content screen
             CompositionLocalProvider(LocalNavigator provides navigator) {
                 val tabletUi = isTabletUi()
-                val navigationSuiteType = if (tabletUi) {
-                    NavigationSuiteType.NavigationRail
-                } else {
-                    NavigationSuiteType.NavigationBar
-                }
-                val navigationSuiteState = rememberNavigationSuiteScaffoldState()
+                // Hidden while the library is in selection mode, which shows its own actions at the bottom.
+                // The tablet rail stays, as it's at the side.
                 var showFloatingBar by remember { mutableStateOf(true) }
-                LaunchedEffect(navigationSuiteState, tabletUi) {
-                    if (tabletUi) navigationSuiteState.show()
-                    showBottomNavEvent.receiveAsFlow().collectLatest { show ->
-                        showFloatingBar = show
-                        if (tabletUi || show) {
-                            navigationSuiteState.show()
-                        } else {
-                            navigationSuiteState.hide()
-                        }
-                    }
+                LaunchedEffect(Unit) {
+                    showBottomNavEvent.receiveAsFlow().collectLatest { show -> showFloatingBar = show }
                 }
 
                 val tabContent: @Composable () -> Unit = {
@@ -148,19 +139,17 @@ object HomeScreen : Screen() {
                 }
 
                 if (tabletUi) {
-                    NavigationSuiteScaffold(
-                        navigationSuiteType = navigationSuiteType,
-                        state = navigationSuiteState,
-                        navigationSuiteColors = NavigationSuiteDefaults.colors(
-                            navigationRailContainerColor = MaterialTheme.colorScheme
-                                .surfaceColorAtElevation(3.dp),
-                        ),
-                        navigationItemVerticalArrangement = Arrangement.Center,
-                        navigationItems = {
-                            TABS.fastForEach { NavigationSuiteItem(it, navigationSuiteType) }
-                        },
-                        content = tabContent,
-                    )
+                    // Tablets get a floating rail beside the content, with the app's mark on top
+                    Row(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .background(MaterialTheme.colorScheme.background),
+                    ) {
+                        FloatingNavigationRail()
+                        Box(modifier = Modifier.weight(1f)) {
+                            tabContent()
+                        }
+                    }
                 } else {
                     // Phones get a floating bar; the screens above it keep clear of the system navigation bar
                     // only while it's hidden, since the floating bar already sits above it
@@ -231,43 +220,6 @@ object HomeScreen : Screen() {
         }
     }
 
-    @Composable
-    private fun NavigationSuiteItem(
-        tab: eu.kanade.presentation.util.Tab,
-        navigationSuiteType: NavigationSuiteType,
-    ) {
-        val tabNavigator = LocalTabNavigator.current
-        val navigator = LocalNavigator.currentOrThrow
-        val scope = rememberCoroutineScope()
-        val selected = tabNavigator.current::class == tab::class
-        NavigationSuiteItem(
-            navigationSuiteType = navigationSuiteType,
-            selected = selected,
-            onClick = {
-                if (!selected) {
-                    tabNavigator.current = tab
-                } else {
-                    scope.launch { tab.onReselect(navigator) }
-                }
-            },
-            icon = {
-                Icon(
-                    painter = tab.options.icon!!,
-                    contentDescription = tab.options.title,
-                )
-            },
-            label = {
-                Text(
-                    text = tab.options.title,
-                    style = MaterialTheme.typography.labelLarge,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
-            },
-            badge = tabBadge(tab),
-        )
-    }
-
     /**
      * The phone navigation: a rounded bar that floats above the content, where only the open tab shows its name.
      */
@@ -293,6 +245,140 @@ object HomeScreen : Screen() {
             ) {
                 TABS.fastForEach { FloatingNavigationItem(it) }
             }
+        }
+    }
+
+    /**
+     * The tablet navigation: a rounded rail floating at the side, every tab with its name and the open one in a
+     * filled pill.
+     */
+    @Composable
+    private fun FloatingNavigationRail() {
+        Surface(
+            modifier = Modifier
+                .fillMaxHeight()
+                .systemBarsPadding()
+                .padding(start = 12.dp, top = 12.dp, bottom = 12.dp, end = 4.dp)
+                .width(84.dp),
+            shape = RoundedCornerShape(26.dp),
+            color = MaterialTheme.colorScheme.surfaceContainerHigh,
+            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+            shadowElevation = 8.dp,
+        ) {
+            Column(
+                modifier = Modifier
+                    .padding(vertical = 18.dp)
+                    .selectableGroup(),
+                horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
+                Surface(
+                    modifier = Modifier.size(48.dp),
+                    shape = RoundedCornerShape(15.dp),
+                    color = MaterialTheme.colorScheme.primary,
+                ) {
+                    Box(contentAlignment = Alignment.Center) {
+                        Icon(
+                            painter = painterResource(R.drawable.ic_mihon),
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.onPrimary,
+                            modifier = Modifier.size(30.dp),
+                        )
+                    }
+                }
+                Column(
+                    modifier = Modifier.weight(1f),
+                    verticalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterVertically),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                ) {
+                    TABS.fastForEach { FloatingRailItem(it) }
+                }
+                RailSyncIndicator()
+            }
+        }
+    }
+
+    /**
+     * A dot and a word at the bottom of the tablet bar saying whether Google Drive sync is working.
+     */
+    @Composable
+    private fun RailSyncIndicator() {
+        val status = rememberSyncStatus()
+        val dotColor = when {
+            status.failed -> MaterialTheme.colorScheme.error
+            status.enabled -> MaterialTheme.colorScheme.primary
+            else -> MaterialTheme.colorScheme.outline
+        }
+        Column(
+            modifier = Modifier.semantics(mergeDescendants = true) { contentDescription = status.text },
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(4.dp),
+        ) {
+            Box(
+                modifier = Modifier
+                    .size(8.dp)
+                    .clip(CircleShape)
+                    .background(dotColor),
+            )
+            Text(
+                text = status.shortText,
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                textAlign = TextAlign.Center,
+                maxLines = 2,
+            )
+        }
+    }
+
+    @Composable
+    private fun FloatingRailItem(tab: eu.kanade.presentation.util.Tab) {
+        val tabNavigator = LocalTabNavigator.current
+        val navigator = LocalNavigator.currentOrThrow
+        val scope = rememberCoroutineScope()
+        val selected = tabNavigator.current::class == tab::class
+        val badge = tabBadge(tab)
+        val background by animateColorAsState(
+            targetValue = if (selected) MaterialTheme.colorScheme.secondaryContainer else Color.Transparent,
+            label = "railItemBackground",
+        )
+        val contentColor by animateColorAsState(
+            targetValue = if (selected) {
+                MaterialTheme.colorScheme.onSecondaryContainer
+            } else {
+                MaterialTheme.colorScheme.onSurfaceVariant
+            },
+            label = "railItemContent",
+        )
+
+        Column(
+            modifier = Modifier
+                .size(width = 68.dp, height = 62.dp)
+                .clip(RoundedCornerShape(18.dp))
+                .background(background)
+                .selectable(
+                    selected = selected,
+                    role = Role.Tab,
+                    onClick = {
+                        if (!selected) {
+                            tabNavigator.current = tab
+                        } else {
+                            scope.launch { tab.onReselect(navigator) }
+                        }
+                    },
+                ),
+            verticalArrangement = Arrangement.Center,
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            BadgedBox(badge = { badge?.invoke() }) {
+                Icon(painter = tab.options.icon!!, contentDescription = null, tint = contentColor)
+            }
+            Text(
+                text = tab.options.title,
+                color = contentColor,
+                style = MaterialTheme.typography.labelSmall,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.padding(top = 4.dp, start = 2.dp, end = 2.dp),
+            )
         }
     }
 

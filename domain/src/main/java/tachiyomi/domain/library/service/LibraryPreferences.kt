@@ -66,6 +66,11 @@ class LibraryPreferences(
         false,
     )
 
+    val showContinueReadingRow: Preference<Boolean> = preferenceStore.getBoolean(
+        "display_continue_reading_row",
+        true,
+    )
+
     val markDuplicateReadChapterAsRead: Preference<Set<String>> = preferenceStore.getStringSet(
         "mark_duplicate_read_chapter_read",
         emptySet(),
@@ -103,6 +108,30 @@ class LibraryPreferences(
     fun filterTracking(id: Int): Preference<TriState> = preferenceStore.getEnum(
         "pref_filter_library_tracked_${id}_v2",
         TriState.DISABLED,
+    )
+
+    /**
+     * Genres, kept lower case, that a library entry must list to be shown.
+     */
+    val filterGenresIncluded: Preference<Set<String>> = preferenceStore.getStringSet(
+        "pref_filter_library_genres_included",
+        emptySet(),
+    )
+
+    /**
+     * Genres, kept lower case, that hide a library entry that lists them.
+     */
+    val filterGenresExcluded: Preference<Set<String>> = preferenceStore.getStringSet(
+        "pref_filter_library_genres_excluded",
+        emptySet(),
+    )
+
+    /**
+     * Whether an entry must list all the included genres rather than any of them.
+     */
+    val filterGenresMatchAll: Preference<Boolean> = preferenceStore.getBoolean(
+        "pref_filter_library_genres_match_all",
+        false,
     )
 
     // endregion

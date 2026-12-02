@@ -6,6 +6,8 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.calculateEndPadding
+import androidx.compose.foundation.layout.calculateStartPadding
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -28,6 +30,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.util.fastAll
@@ -37,6 +40,7 @@ import eu.kanade.presentation.components.AppBarActions
 import eu.kanade.presentation.components.JaCard
 import eu.kanade.presentation.manga.components.ChapterDownloadAction
 import eu.kanade.presentation.manga.components.MangaBottomActionMenu
+import eu.kanade.presentation.util.isTabletUi
 import eu.kanade.presentation.util.relativeTimeSpanString
 import eu.kanade.tachiyomi.data.download.model.Download
 import eu.kanade.tachiyomi.ui.updates.UpdatesItem
@@ -147,38 +151,75 @@ fun UpdateScreen(
                             )
                         }
                     } else {
-                        FastScrollLazyColumn(
-                            contentPadding = contentPadding,
+                        val unreadCount = state.items.count { !it.update.read }
+                        val onRefresh: () -> Unit = { scope.launch { onUpdateLibrary() } }
+                        val onDownloadAll = {
+                            onDownloadChapter(
+                                state.items.filter {
+                                    !it.update.read && it.downloadStateProvider() == Download.State.NOT_DOWNLOADED
+                                },
+                                ChapterDownloadAction.START,
+                            )
+                        }
+                        val onMarkAllRead = {
+                            onMultiMarkAsReadClicked(state.items.filter { !it.update.read }, true)
+                        }
+                        val tabletUi = isTabletUi()
+                        val layoutDirection = LocalLayoutDirection.current
+
+                        // On a tablet the summary stays in a column of its own beside the list
+                        Row(
+                            modifier = if (tabletUi) {
+                                Modifier.padding(
+                                    top = contentPadding.calculateTopPadding(),
+                                    start = contentPadding.calculateStartPadding(layoutDirection),
+                                    end = contentPadding.calculateEndPadding(layoutDirection),
+                                )
+                            } else {
+                                Modifier
+                            },
                         ) {
-                            item(key = "updates-summary") {
+                            if (tabletUi) {
                                 UpdatesSummaryCard(
-                                    unreadCount = state.items.count { !it.update.read },
+                                    unreadCount = unreadCount,
                                     lastUpdated = lastUpdated,
-                                    onRefresh = { scope.launch { onUpdateLibrary() } },
-                                    onDownloadAll = {
-                                        onDownloadChapter(
-                                            state.items.filter {
-                                                !it.update.read &&
-                                                    it.downloadStateProvider() == Download.State.NOT_DOWNLOADED
-                                            },
-                                            ChapterDownloadAction.START,
-                                        )
-                                    },
-                                    onMarkAllRead = {
-                                        onMultiMarkAsReadClicked(state.items.filter { !it.update.read }, true)
-                                    },
-                                    modifier = Modifier.animateItem(fadeInSpec = null, fadeOutSpec = null),
+                                    onRefresh = onRefresh,
+                                    onDownloadAll = onDownloadAll,
+                                    onMarkAllRead = onMarkAllRead,
+                                    stacked = true,
+                                    modifier = Modifier.width(300.dp),
                                 )
                             }
+                            FastScrollLazyColumn(
+                                modifier = Modifier.weight(1f),
+                                contentPadding = if (tabletUi) {
+                                    PaddingValues(bottom = contentPadding.calculateBottomPadding())
+                                } else {
+                                    contentPadding
+                                },
+                            ) {
+                                if (!tabletUi) {
+                                    item(key = "updates-summary") {
+                                        UpdatesSummaryCard(
+                                            unreadCount = unreadCount,
+                                            lastUpdated = lastUpdated,
+                                            onRefresh = onRefresh,
+                                            onDownloadAll = onDownloadAll,
+                                            onMarkAllRead = onMarkAllRead,
+                                            modifier = Modifier.animateItem(fadeInSpec = null, fadeOutSpec = null),
+                                        )
+                                    }
+                                }
 
-                            updatesUiItems(
-                                uiModels = state.getUiModel(),
-                                selectionMode = state.selectionMode,
-                                onUpdateSelected = onUpdateSelected,
-                                onClickCover = onClickCover,
-                                onClickUpdate = onOpenChapter,
-                                onDownloadChapter = onDownloadChapter,
-                            )
+                                updatesUiItems(
+                                    uiModels = state.getUiModel(),
+                                    selectionMode = state.selectionMode,
+                                    onUpdateSelected = onUpdateSelected,
+                                    onClickCover = onClickCover,
+                                    onClickUpdate = onOpenChapter,
+                                    onDownloadChapter = onDownloadChapter,
+                                )
+                            }
                         }
                     }
                 }
@@ -198,8 +239,43 @@ private fun UpdatesSummaryCard(
     onDownloadAll: () -> Unit,
     onMarkAllRead: () -> Unit,
     modifier: Modifier = Modifier,
+    stacked: Boolean = false,
 ) {
     JaCard(modifier = modifier.fillMaxWidth()) {
+        if (stacked) {
+            // A narrow column beside the list: everything one under the other
+            Text(
+                text = unreadCount.toString(),
+                style = MaterialTheme.typography.displayMedium,
+                fontWeight = FontWeight.Bold,
+            )
+            Text(
+                text = stringResource(MR.strings.updates_summary_unread),
+                style = MaterialTheme.typography.bodyLarge,
+            )
+            OutlinedButton(onClick = onRefresh, modifier = Modifier.fillMaxWidth()) {
+                Icon(
+                    imageVector = MaterialSymbols.Rounded.Refresh,
+                    contentDescription = null,
+                    modifier = Modifier.size(16.dp),
+                )
+                Spacer(modifier = Modifier.width(6.dp))
+                Text(text = stringResource(MR.strings.updates_checked_ago, relativeTimeSpanString(lastUpdated)))
+            }
+            Button(onClick = onDownloadAll, enabled = unreadCount > 0, modifier = Modifier.fillMaxWidth()) {
+                Icon(
+                    imageVector = MaterialSymbols.Rounded.Download,
+                    contentDescription = null,
+                    modifier = Modifier.size(18.dp),
+                )
+                Spacer(modifier = Modifier.width(8.dp))
+                Text(text = stringResource(MR.strings.action_download_all))
+            }
+            OutlinedButton(onClick = onMarkAllRead, enabled = unreadCount > 0, modifier = Modifier.fillMaxWidth()) {
+                Text(text = stringResource(MR.strings.action_mark_all_read))
+            }
+            return@JaCard
+        }
         Row(verticalAlignment = Alignment.Top) {
             Column(modifier = Modifier.weight(1f)) {
                 Text(

@@ -79,6 +79,7 @@ fun MangaCompactGridItem(
     coverAlpha: Float = 1f,
     coverBadgeStart: @Composable (RowScope.() -> Unit)? = null,
     coverBadgeEnd: @Composable (RowScope.() -> Unit)? = null,
+    readProgress: Float? = null,
 ) {
     GridItemSelectable(
         isSelected = isSelected,
@@ -96,6 +97,7 @@ fun MangaCompactGridItem(
             },
             badgesStart = coverBadgeStart,
             badgesEnd = coverBadgeEnd,
+            readProgress = readProgress,
             content = {
                 if (title != null) {
                     CoverTextOverlay(
@@ -185,6 +187,7 @@ fun MangaComfortableGridItem(
     coverBadgeStart: (@Composable RowScope.() -> Unit)? = null,
     coverBadgeEnd: (@Composable RowScope.() -> Unit)? = null,
     onClickContinueReading: (() -> Unit)? = null,
+    readProgress: Float? = null,
 ) {
     GridItemSelectable(
         isSelected = isSelected,
@@ -203,6 +206,7 @@ fun MangaComfortableGridItem(
                 },
                 badgesStart = coverBadgeStart,
                 badgesEnd = coverBadgeEnd,
+                readProgress = readProgress,
                 content = {
                     if (onClickContinueReading != null) {
                         ContinueReadingButton(
@@ -236,6 +240,7 @@ private fun MangaGridCover(
     cover: @Composable BoxScope.() -> Unit = {},
     badgesStart: (@Composable RowScope.() -> Unit)? = null,
     badgesEnd: (@Composable RowScope.() -> Unit)? = null,
+    readProgress: Float? = null,
     content: @Composable (BoxScope.() -> Unit)? = null,
 ) {
     Box(
@@ -245,6 +250,12 @@ private fun MangaGridCover(
     ) {
         cover()
         content?.invoke(this)
+        if (readProgress != null && readProgress > 0f) {
+            ReadProgressLine(
+                progress = readProgress,
+                modifier = Modifier.align(Alignment.BottomCenter),
+            )
+        }
         if (badgesStart != null) {
             BadgeGroup(
                 modifier = Modifier
@@ -263,6 +274,38 @@ private fun MangaGridCover(
             )
         }
     }
+}
+
+/**
+ * A thin line along the bottom of a cover showing how much of the series has been read.
+ */
+@Composable
+private fun ReadProgressLine(
+    progress: Float,
+    modifier: Modifier = Modifier,
+) {
+    Box(
+        modifier = modifier
+            .fillMaxWidth()
+            .height(4.dp)
+            .clip(RoundedCornerShape(bottomStart = 4.dp, bottomEnd = 4.dp))
+            .background(Color(0x66000000)),
+    ) {
+        Box(
+            modifier = Modifier
+                .fillMaxWidth(progress.coerceIn(0f, 1f))
+                .fillMaxHeight()
+                .background(MaterialTheme.colorScheme.primary),
+        )
+    }
+}
+
+/**
+ * How much of a series has been read, from 0 to 1, or null when there's nothing to show.
+ */
+fun readProgressOf(readCount: Long, totalChapters: Long): Float? {
+    if (totalChapters <= 0L || readCount <= 0L) return null
+    return (readCount.toFloat() / totalChapters).coerceIn(0f, 1f)
 }
 
 @Composable

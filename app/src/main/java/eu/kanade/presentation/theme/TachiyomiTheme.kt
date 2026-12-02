@@ -12,6 +12,13 @@ import eu.kanade.presentation.theme.colorscheme.BaseColorScheme
 import eu.kanade.presentation.theme.colorscheme.CatppuccinColorScheme
 import eu.kanade.presentation.theme.colorscheme.GreenAppleColorScheme
 import eu.kanade.presentation.theme.colorscheme.JaColorScheme
+import eu.kanade.presentation.theme.colorscheme.JaOceanColorScheme
+import eu.kanade.presentation.theme.colorscheme.JaSunsetColorScheme
+import eu.kanade.presentation.theme.colorscheme.JaRoseColorScheme
+import eu.kanade.presentation.theme.colorscheme.JaForestColorScheme
+import eu.kanade.presentation.theme.colorscheme.JaSkyColorScheme
+import eu.kanade.presentation.theme.colorscheme.JaCrimsonColorScheme
+import eu.kanade.presentation.theme.colorscheme.JaMonoColorScheme
 import eu.kanade.presentation.theme.colorscheme.LavenderColorScheme
 import eu.kanade.presentation.theme.colorscheme.MidnightDuskColorScheme
 import eu.kanade.presentation.theme.colorscheme.MonetColorScheme
@@ -90,6 +97,13 @@ private fun getThemeColorScheme(
 
 private val colorSchemes: Map<AppTheme, BaseColorScheme> = mapOf(
     AppTheme.JA to JaColorScheme,
+    AppTheme.JA_OCEAN to JaOceanColorScheme,
+    AppTheme.JA_SUNSET to JaSunsetColorScheme,
+    AppTheme.JA_ROSE to JaRoseColorScheme,
+    AppTheme.JA_FOREST to JaForestColorScheme,
+    AppTheme.JA_SKY to JaSkyColorScheme,
+    AppTheme.JA_CRIMSON to JaCrimsonColorScheme,
+    AppTheme.JA_MONO to JaMonoColorScheme,
     AppTheme.DEFAULT to TachiyomiColorScheme,
     AppTheme.CATPPUCCIN to CatppuccinColorScheme,
     AppTheme.TOKYONIGHT to TokyoNightColorScheme,

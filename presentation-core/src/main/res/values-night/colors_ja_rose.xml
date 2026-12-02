@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Colors for the JA Rose theme -->
+<resources>
+    <color name="ja_rose_primary">#FF8FB1</color>
+    <color name="ja_rose_onPrimary">#26151B</color>
+    <color name="ja_rose_primaryContainer">#432A35</color>
+    <color name="ja_rose_onPrimaryContainer">#FFD2E0</color>
+    <color name="ja_rose_secondary">#FF8FB1</color>
+    <color name="ja_rose_onSecondary">#26151B</color>
+    <color name="ja_rose_secondaryContainer">#432A35</color>
+    <color name="ja_rose_onSecondaryContainer">#FFC1D4</color>
+    <color name="ja_rose_tertiary">#7DD3C0</color>
+    <color name="ja_rose_onTertiary">#192A26</color>
+    <color name="ja_rose_tertiaryContainer">#2A3F3E</color>
+    <color name="ja_rose_onTertiaryContainer">#BEE9E0</color>
+    <color name="ja_rose_error">#FF8A80</color>
+    <color name="ja_rose_onError">#3A0A07</color>
+    <color name="ja_rose_errorContainer">#3A2224</color>
+    <color name="ja_rose_onErrorContainer">#FFB3AC</color>
+    <color name="ja_rose_background">#0E0E12</color>
+    <color name="ja_rose_onBackground">#EDEDF2</color>
+    <color name="ja_rose_surface">#0E0E12</color>
+    <color name="ja_rose_onSurface">#EDEDF2</color>
+    <color name="ja_rose_surfaceVariant">#18181F</color>
+    <color name="ja_rose_onSurfaceVariant">#A3A3B2</color>
+    <color name="ja_rose_outline">#5A5A68</color>
+    <color name="ja_rose_outlineVariant">#2C2C37</color>
+    <color name="ja_rose_scrim">#000000</color>
+    <color name="ja_rose_inverseSurface">#EDEDF2</color>
+    <color name="ja_rose_inverseOnSurface">#18181F</color>
+    <color name="ja_rose_inversePrimary">#8C4F61</color>
+    <color name="ja_rose_surfaceDim">#0E0E12</color>
+    <color name="ja_rose_surfaceBright">#2C2C37</color>
+    <color name="ja_rose_surfaceContainerLowest">#0B0B0E</color>
+    <color name="ja_rose_surfaceContainerLow">#15151B</color>
+    <color name="ja_rose_surfaceContainer">#18181F</color>
+    <color name="ja_rose_surfaceContainerHigh">#1E1E26</color>
+    <color name="ja_rose_surfaceContainerHighest">#26262F</color>
+</resources>

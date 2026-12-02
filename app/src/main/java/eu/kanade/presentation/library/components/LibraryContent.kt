@@ -1,5 +1,6 @@
 package eu.kanade.presentation.library.components
 
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.calculateEndPadding
@@ -15,6 +16,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.unit.dp
 import eu.kanade.core.preference.PreferenceMutableState
 import eu.kanade.tachiyomi.ui.library.LibraryItem
 import kotlinx.coroutines.delay
@@ -37,6 +39,8 @@ fun LibraryContent(
     onChangeCurrentPage: (Int) -> Unit,
     onClickManga: (Long) -> Unit,
     onContinueReadingClicked: ((LibraryManga) -> Unit)?,
+    onResume: (LibraryManga) -> Unit,
+    showContinueRow: Boolean,
     onToggleSelection: (Category, LibraryManga) -> Unit,
     onToggleRangeSelection: (Category, LibraryManga) -> Unit,
     onRefresh: suspend () -> Boolean,
@@ -73,6 +77,23 @@ fun LibraryContent(
                         pagerState.animateScrollToPage(it)
                     }
                 },
+            )
+        }
+
+        val currentCategory = categories.getOrNull(pagerState.currentPage)
+        val continueItems = if (showContinueRow && selection.isEmpty() && searchQuery.isNullOrEmpty() &&
+            currentCategory != null
+        ) {
+            continueReadingItems(getItemsForCategory(currentCategory))
+        } else {
+            emptyList()
+        }
+        AnimatedVisibility(visible = continueItems.isNotEmpty()) {
+            LibraryContinueRow(
+                items = continueItems,
+                onClickManga = { onClickManga(it.manga.id) },
+                onResume = onResume,
+                modifier = Modifier.padding(bottom = 8.dp),
             )
         }
 

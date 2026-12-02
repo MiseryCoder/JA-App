@@ -9,6 +9,10 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.GridItemSpan
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
@@ -17,6 +21,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -29,6 +34,7 @@ import androidx.compose.ui.unit.dp
 import eu.kanade.presentation.browse.components.BaseSourceItem
 import eu.kanade.presentation.components.JaCard
 import eu.kanade.presentation.components.JaIconTile
+import eu.kanade.presentation.util.isTabletUi
 import eu.kanade.presentation.util.relativeTimeSpanString
 import eu.kanade.tachiyomi.ui.browse.source.SourcesViewModel
 import eu.kanade.tachiyomi.ui.browse.source.browse.BrowseSourceViewModel.Listing
@@ -70,6 +76,15 @@ fun SourcesScreen(
         state.isEmpty -> EmptyScreen(
             stringRes = MR.strings.source_empty_screen,
             modifier = Modifier.padding(contentPadding),
+        )
+        isTabletUi() -> SourcesGrid(
+            state = state,
+            contentPadding = contentPadding,
+            onClickItem = onClickItem,
+            onClickPin = onClickPin,
+            onLongClickItem = onLongClickItem,
+            onClickHealth = onClickHealth,
+            onCheckAllHealth = onCheckAllHealth,
         )
         else -> {
             ScrollbarLazyColumn(
@@ -115,6 +130,82 @@ fun SourcesScreen(
                             onClickPin = onClickPin,
                         )
                     }
+                }
+            }
+        }
+    }
+}
+
+/**
+ * The sources on a wide screen: two columns of cards, with each language's heading across both.
+ */
+@Composable
+private fun SourcesGrid(
+    state: SourcesViewModel.State,
+    contentPadding: PaddingValues,
+    onClickItem: (Source, Listing) -> Unit,
+    onClickPin: (Source) -> Unit,
+    onLongClickItem: (Source) -> Unit,
+    onClickHealth: () -> Unit,
+    onCheckAllHealth: () -> Unit,
+) {
+    LazyVerticalGrid(
+        columns = GridCells.Fixed(2),
+        contentPadding = contentPadding + topSmallPaddingValues + PaddingValues(horizontal = 8.dp),
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        item(key = "source-health-summary", span = { GridItemSpan(maxLineSpan) }, contentType = "health") {
+            SourceHealthSummaryCard(
+                items = state.items,
+                onClick = onClickHealth,
+                onCheckAll = onCheckAllHealth,
+                modifier = Modifier.animateItem(),
+            )
+        }
+        items(
+            items = state.items,
+            span = {
+                when (it) {
+                    is SourceUiModel.Header -> GridItemSpan(maxLineSpan)
+                    is SourceUiModel.Item -> GridItemSpan(1)
+                }
+            },
+            contentType = {
+                when (it) {
+                    is SourceUiModel.Header -> "header"
+                    is SourceUiModel.Item -> "item"
+                }
+            },
+            key = {
+                when (it) {
+                    is SourceUiModel.Header -> it.hashCode()
+                    is SourceUiModel.Item -> "source-${it.source.key()}"
+                }
+            },
+        ) { model ->
+            when (model) {
+                is SourceUiModel.Header -> {
+                    SourceHeader(
+                        modifier = Modifier
+                            .animateItem()
+                            .padding(top = 8.dp),
+                        language = model.language,
+                    )
+                }
+                is SourceUiModel.Item -> Surface(
+                    modifier = Modifier.animateItem(),
+                    shape = RoundedCornerShape(18.dp),
+                    color = MaterialTheme.colorScheme.surfaceContainerLow,
+                ) {
+                    SourceItem(
+                        source = model.source,
+                        health = model.health,
+                        libraryCount = model.libraryCount,
+                        onClickItem = onClickItem,
+                        onLongClickItem = onLongClickItem,
+                        onClickPin = onClickPin,
+                    )
                 }
             }
         }

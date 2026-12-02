@@ -48,6 +48,7 @@ import kotlinx.coroutines.withContext
 import mihon.core.common.utils.mutate
 import mihon.core.metro.AppCoroutineScope
 import mihon.domain.library.model.search.QueryNode
+import mihon.feature.library.genres.GenreFilter
 import mihon.feature.library.matches
 import tachiyomi.core.common.preference.CheckboxState
 import tachiyomi.core.common.preference.TriState
@@ -117,11 +118,20 @@ class LibraryViewModel(
         ::DisplayPreferences,
     )
 
+    private val genreFilter = combine(
+        libraryPreferences.filterGenresIncluded.changes(),
+        libraryPreferences.filterGenresExcluded.changes(),
+        libraryPreferences.filterGenresMatchAll.changes(),
+        ::GenreFilter,
+    )
+        .distinctUntilChanged()
+
     private val hasActiveFilters = combine(
         getLibraryItemPreferencesFlow(),
         getTrackingFiltersFlow(),
-    ) { prefs, trackFilters ->
-        listOf(
+        genreFilter,
+    ) { prefs, trackFilters, genres ->
+        genres.isActive || listOf(
             prefs.filterDownloaded,
             prefs.filterUnread,
             prefs.filterStarted,
@@ -150,11 +160,14 @@ class LibraryViewModel(
         getCategories.subscribe(),
         getFavoritesFlow(),
         combine(tracks, getTrackingFiltersFlow(), ::Pair),
-        getLibraryItemPreferencesFlow(),
-    ) { searchQuery, categories, favorites, (tracksMap, trackingFilters), itemPreferences ->
+        combine(getLibraryItemPreferencesFlow(), genreFilter, ::Pair),
+    ) { searchQuery, categories, favorites, (tracksMap, trackingFilters), (itemPreferences, genres) ->
         val showSystemCategory = favorites.any { it.libraryManga.categories.contains(0) }
         val filteredFavorites = favorites
             .applyFilters(tracksMap, trackingFilters, itemPreferences)
+            .let { items ->
+                if (genres.isActive) items.filter { genres.matches(it.libraryManga.manga.genre) } else items
+            }
             .let { libraryItems ->
                 if (searchQuery.isNullOrEmpty()) {
                     libraryItems

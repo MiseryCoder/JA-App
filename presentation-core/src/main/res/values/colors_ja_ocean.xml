@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Colors for the JA Ocean theme -->
+<resources>
+    <color name="ja_ocean_primary">#336E76</color>
+    <color name="ja_ocean_onPrimary">#FFFFFF</color>
+    <color name="ja_ocean_primaryContainer">#DBF3F6</color>
+    <color name="ja_ocean_onPrimaryContainer">#12282B</color>
+    <color name="ja_ocean_secondary">#336E76</color>
+    <color name="ja_ocean_onSecondary">#FFFFFF</color>
+    <color name="ja_ocean_secondaryContainer">#DBF3F6</color>
+    <color name="ja_ocean_onSecondaryContainer">#12282B</color>
+    <color name="ja_ocean_tertiary">#645F80</color>
+    <color name="ja_ocean_onTertiary">#FFFFFF</color>
+    <color name="ja_ocean_tertiaryContainer">#EFECFF</color>
+    <color name="ja_ocean_onTertiaryContainer">#282633</color>
+    <color name="ja_ocean_error">#BA1A1A</color>
+    <color name="ja_ocean_onError">#FFFFFF</color>
+    <color name="ja_ocean_errorContainer">#FFDAD6</color>
+    <color name="ja_ocean_onErrorContainer">#410002</color>
+    <color name="ja_ocean_background">#FBFAFF</color>
+    <color name="ja_ocean_onBackground">#16161C</color>
+    <color name="ja_ocean_surface">#FBFAFF</color>
+    <color name="ja_ocean_onSurface">#16161C</color>
+    <color name="ja_ocean_surfaceVariant">#EEEDF4</color>
+    <color name="ja_ocean_onSurfaceVariant">#4A4A57</color>
+    <color name="ja_ocean_outline">#7A7A88</color>
+    <color name="ja_ocean_outlineVariant">#D6D5E0</color>
+    <color name="ja_ocean_scrim">#000000</color>
+    <color name="ja_ocean_inverseSurface">#2C2C34</color>
+    <color name="ja_ocean_inverseOnSurface">#F2F1F7</color>
+    <color name="ja_ocean_inversePrimary">#5CC8D6</color>
+    <color name="ja_ocean_surfaceDim">#DCDBE4</color>
+    <color name="ja_ocean_surfaceBright">#FBFAFF</color>
+    <color name="ja_ocean_surfaceContainerLowest">#FFFFFF</color>
+    <color name="ja_ocean_surfaceContainerLow">#F6F5FB</color>
+    <color name="ja_ocean_surfaceContainer">#F0EFF6</color>
+    <color name="ja_ocean_surfaceContainerHigh">#EAE9F1</color>
+    <color name="ja_ocean_surfaceContainerHighest">#E4E3EC</color>
+</resources>

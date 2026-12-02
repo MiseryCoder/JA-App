@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Colors for the JA Sunset theme -->
+<resources>
+    <color name="ja_sunset_primary">#8C653B</color>
+    <color name="ja_sunset_onPrimary">#FFFFFF</color>
+    <color name="ja_sunset_primaryContainer">#FFEFDE</color>
+    <color name="ja_sunset_onPrimaryContainer">#332515</color>
+    <color name="ja_sunset_secondary">#8C653B</color>
+    <color name="ja_sunset_onSecondary">#FFFFFF</color>
+    <color name="ja_sunset_secondaryContainer">#FFEFDE</color>
+    <color name="ja_sunset_onSecondaryContainer">#332515</color>
+    <color name="ja_sunset_tertiary">#3E6A60</color>
+    <color name="ja_sunset_onTertiary">#FFFFFF</color>
+    <color name="ja_sunset_tertiaryContainer">#D8F2EC</color>
+    <color name="ja_sunset_onTertiaryContainer">#192A26</color>
+    <color name="ja_sunset_error">#BA1A1A</color>
+    <color name="ja_sunset_onError">#FFFFFF</color>
+    <color name="ja_sunset_errorContainer">#FFDAD6</color>
+    <color name="ja_sunset_onErrorContainer">#410002</color>
+    <color name="ja_sunset_background">#FBFAFF</color>
+    <color name="ja_sunset_onBackground">#16161C</color>
+    <color name="ja_sunset_surface">#FBFAFF</color>
+    <color name="ja_sunset_onSurface">#16161C</color>
+    <color name="ja_sunset_surfaceVariant">#EEEDF4</color>
+    <color name="ja_sunset_onSurfaceVariant">#4A4A57</color>
+    <color name="ja_sunset_outline">#7A7A88</color>
+    <color name="ja_sunset_outlineVariant">#D6D5E0</color>
+    <color name="ja_sunset_scrim">#000000</color>
+    <color name="ja_sunset_inverseSurface">#2C2C34</color>
+    <color name="ja_sunset_inverseOnSurface">#F2F1F7</color>
+    <color name="ja_sunset_inversePrimary">#FFB86B</color>
+    <color name="ja_sunset_surfaceDim">#DCDBE4</color>
+    <color name="ja_sunset_surfaceBright">#FBFAFF</color>
+    <color name="ja_sunset_surfaceContainerLowest">#FFFFFF</color>
+    <color name="ja_sunset_surfaceContainerLow">#F6F5FB</color>
+    <color name="ja_sunset_surfaceContainer">#F0EFF6</color>
+    <color name="ja_sunset_surfaceContainerHigh">#EAE9F1</color>
+    <color name="ja_sunset_surfaceContainerHighest">#E4E3EC</color>
+</resources>

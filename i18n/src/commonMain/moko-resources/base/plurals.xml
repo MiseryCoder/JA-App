@@ -114,4 +114,8 @@
         <item quantity="one">%1$d update failed</item>
         <item quantity="other">%1$d updates failed</item>
     </plurals>
+    <plurals name="genre_filter_saved_category">
+        <item quantity="one">%1$d entry added to %2$s</item>
+        <item quantity="other">%1$d entries added to %2$s</item>
+    </plurals>
 </resources>

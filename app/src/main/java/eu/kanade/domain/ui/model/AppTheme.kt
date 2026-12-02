@@ -5,6 +5,13 @@ import tachiyomi.i18n.MR
 
 enum class AppTheme(val titleRes: StringResource?) {
     JA(MR.strings.theme_ja),
+    JA_OCEAN(MR.strings.theme_ja_ocean),
+    JA_SUNSET(MR.strings.theme_ja_sunset),
+    JA_ROSE(MR.strings.theme_ja_rose),
+    JA_FOREST(MR.strings.theme_ja_forest),
+    JA_SKY(MR.strings.theme_ja_sky),
+    JA_CRIMSON(MR.strings.theme_ja_crimson),
+    JA_MONO(MR.strings.theme_ja_mono),
     DEFAULT(MR.strings.label_default),
     MONET(MR.strings.theme_monet),
     CATPPUCCIN(MR.strings.theme_catppuccin),

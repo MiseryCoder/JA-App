@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Colors for the JA Sky theme -->
+<resources>
+    <color name="ja_sky_primary">#4F658C</color>
+    <color name="ja_sky_onPrimary">#FFFFFF</color>
+    <color name="ja_sky_primaryContainer">#E6EFFF</color>
+    <color name="ja_sky_onPrimaryContainer">#1D2533</color>
+    <color name="ja_sky_secondary">#4F658C</color>
+    <color name="ja_sky_onSecondary">#FFFFFF</color>
+    <color name="ja_sky_secondaryContainer">#E6EFFF</color>
+    <color name="ja_sky_onSecondaryContainer">#1D2533</color>
+    <color name="ja_sky_tertiary">#3E6A60</color>
+    <color name="ja_sky_onTertiary">#FFFFFF</color>
+    <color name="ja_sky_tertiaryContainer">#D8F2EC</color>
+    <color name="ja_sky_onTertiaryContainer">#192A26</color>
+    <color name="ja_sky_error">#BA1A1A</color>
+    <color name="ja_sky_onError">#FFFFFF</color>
+    <color name="ja_sky_errorContainer">#FFDAD6</color>
+    <color name="ja_sky_onErrorContainer">#410002</color>
+    <color name="ja_sky_background">#FBFAFF</color>
+    <color name="ja_sky_onBackground">#16161C</color>
+    <color name="ja_sky_surface">#FBFAFF</color>
+    <color name="ja_sky_onSurface">#16161C</color>
+    <color name="ja_sky_surfaceVariant">#EEEDF4</color>
+    <color name="ja_sky_onSurfaceVariant">#4A4A57</color>
+    <color name="ja_sky_outline">#7A7A88</color>
+    <color name="ja_sky_outlineVariant">#D6D5E0</color>
+    <color name="ja_sky_scrim">#000000</color>
+    <color name="ja_sky_inverseSurface">#2C2C34</color>
+    <color name="ja_sky_inverseOnSurface">#F2F1F7</color>
+    <color name="ja_sky_inversePrimary">#8FB8FF</color>
+    <color name="ja_sky_surfaceDim">#DCDBE4</color>
+    <color name="ja_sky_surfaceBright">#FBFAFF</color>
+    <color name="ja_sky_surfaceContainerLowest">#FFFFFF</color>
+    <color name="ja_sky_surfaceContainerLow">#F6F5FB</color>
+    <color name="ja_sky_surfaceContainer">#F0EFF6</color>
+    <color name="ja_sky_surfaceContainerHigh">#EAE9F1</color>
+    <color name="ja_sky_surfaceContainerHighest">#E4E3EC</color>
+</resources>

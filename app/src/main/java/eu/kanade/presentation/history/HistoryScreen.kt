@@ -5,6 +5,8 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.calculateEndPadding
+import androidx.compose.foundation.layout.calculateStartPadding
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -20,14 +22,16 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.dp
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.tooling.preview.PreviewParameter
+import androidx.compose.ui.unit.dp
 import eu.kanade.domain.ui.UiPreferences
 import eu.kanade.presentation.components.AppBar
 import eu.kanade.presentation.components.AppBarActions
@@ -39,6 +43,7 @@ import eu.kanade.presentation.history.components.HistoryItem
 import eu.kanade.presentation.manga.components.MangaCover
 import eu.kanade.presentation.theme.TachiyomiPreviewTheme
 import eu.kanade.presentation.util.formatChapterNumber
+import eu.kanade.presentation.util.isTabletUi
 import eu.kanade.presentation.util.rememberIs24HourSystem
 import eu.kanade.tachiyomi.ui.history.HistoryViewModel
 import eu.kanade.tachiyomi.util.lang.toTimestampString
@@ -138,11 +143,67 @@ private fun HistoryScreenContent(
     }
 
     val latest = remember(history) { history.firstNotNullOfOrNull { (it as? HistoryUiModel.Item)?.item } }
+    val tabletUi = isTabletUi()
+    val layoutDirection = LocalLayoutDirection.current
+    // On a tablet the series read last gets a column of its own beside the list
+    val sideCard = tabletUi && showContinueCard && latest != null
 
+    Row(
+        modifier = if (sideCard) {
+            Modifier.padding(
+                top = contentPadding.calculateTopPadding(),
+                start = contentPadding.calculateStartPadding(layoutDirection),
+                end = contentPadding.calculateEndPadding(layoutDirection),
+            )
+        } else {
+            Modifier
+        },
+    ) {
+        if (sideCard && latest != null) {
+            HistoryContinueCard(
+                history = latest,
+                timeFormatter = timeFormatter,
+                onClickCover = { onClickCover(latest) },
+                onClickResume = { onClickResume(latest) },
+                stacked = true,
+                modifier = Modifier.width(300.dp),
+            )
+        }
+        HistoryList(
+            history = history,
+            latest = if (showContinueCard && !sideCard) latest else null,
+            timeFormatter = timeFormatter,
+            contentPadding = if (sideCard) {
+                PaddingValues(bottom = contentPadding.calculateBottomPadding())
+            } else {
+                contentPadding
+            },
+            onClickCover = onClickCover,
+            onClickResume = onClickResume,
+            onClickDelete = onClickDelete,
+            onClickFavorite = onClickFavorite,
+            modifier = Modifier.weight(1f),
+        )
+    }
+}
+
+@Composable
+private fun HistoryList(
+    history: List<HistoryUiModel>,
+    latest: HistoryWithRelations?,
+    timeFormatter: java.time.format.DateTimeFormatter,
+    contentPadding: PaddingValues,
+    onClickCover: (HistoryWithRelations) -> Unit,
+    onClickResume: (HistoryWithRelations) -> Unit,
+    onClickDelete: (HistoryWithRelations) -> Unit,
+    onClickFavorite: (HistoryWithRelations) -> Unit,
+    modifier: Modifier = Modifier,
+) {
     FastScrollLazyColumn(
+        modifier = modifier,
         contentPadding = contentPadding,
     ) {
-        if (showContinueCard && latest != null) {
+        if (latest != null) {
             item(key = "history-continue") {
                 HistoryContinueCard(
                     history = latest,
@@ -198,7 +259,59 @@ private fun HistoryContinueCard(
     onClickCover: () -> Unit,
     onClickResume: () -> Unit,
     modifier: Modifier = Modifier,
+    stacked: Boolean = false,
 ) {
+    val readAt = remember(timeFormatter, history.readAt) {
+        history.readAt?.toTimestampString(timeFormatter) ?: ""
+    }
+    val subtitle = if (history.chapterNumber > -1) {
+        stringResource(MR.strings.recent_manga_time, formatChapterNumber(history.chapterNumber), readAt)
+    } else {
+        readAt
+    }
+    if (stacked) {
+        // A narrow column: a big cover, then the details and the button under it
+        JaCard(modifier = modifier) {
+            MangaCover.Book(
+                modifier = Modifier
+                    .width(180.dp)
+                    .align(Alignment.CenterHorizontally),
+                data = history.coverData,
+                onClick = onClickCover,
+            )
+            Column {
+                Text(
+                    text = stringResource(MR.strings.history_continue_title),
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.primary,
+                )
+                Text(
+                    text = history.title,
+                    style = MaterialTheme.typography.titleLarge,
+                    fontWeight = FontWeight.Bold,
+                    maxLines = 3,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.padding(top = 4.dp),
+                )
+                Text(
+                    text = subtitle,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(top = 2.dp),
+                )
+            }
+            Button(onClick = onClickResume, modifier = Modifier.fillMaxWidth()) {
+                Icon(
+                    imageVector = MaterialSymbols.RoundedFilled.PlayArrow,
+                    contentDescription = null,
+                    modifier = Modifier.size(18.dp),
+                )
+                Spacer(modifier = Modifier.width(8.dp))
+                Text(text = stringResource(MR.strings.history_continue_action))
+            }
+        }
+        return
+    }
     JaCard(modifier = modifier.fillMaxWidth()) {
         Row(horizontalArrangement = Arrangement.spacedBy(14.dp)) {
             MangaCover.Book(
@@ -226,19 +339,8 @@ private fun HistoryContinueCard(
                         overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.padding(top = 4.dp),
                     )
-                    val readAt = remember(timeFormatter, history.readAt) {
-                        history.readAt?.toTimestampString(timeFormatter) ?: ""
-                    }
                     Text(
-                        text = if (history.chapterNumber > -1) {
-                            stringResource(
-                                MR.strings.recent_manga_time,
-                                formatChapterNumber(history.chapterNumber),
-                                readAt,
-                            )
-                        } else {
-                            readAt
-                        },
+                        text = subtitle,
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.padding(top = 2.dp),

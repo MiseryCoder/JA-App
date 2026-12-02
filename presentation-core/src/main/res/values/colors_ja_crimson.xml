@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Colors for the JA Crimson theme -->
+<resources>
+    <color name="ja_crimson_primary">#8C4343</color>
+    <color name="ja_crimson_onPrimary">#FFFFFF</color>
+    <color name="ja_crimson_primaryContainer">#FFE2E2</color>
+    <color name="ja_crimson_onPrimaryContainer">#331818</color>
+    <color name="ja_crimson_secondary">#8C4343</color>
+    <color name="ja_crimson_onSecondary">#FFFFFF</color>
+    <color name="ja_crimson_secondaryContainer">#FFE2E2</color>
+    <color name="ja_crimson_onSecondaryContainer">#331818</color>
+    <color name="ja_crimson_tertiary">#3E6A60</color>
+    <color name="ja_crimson_onTertiary">#FFFFFF</color>
+    <color name="ja_crimson_tertiaryContainer">#D8F2EC</color>
+    <color name="ja_crimson_onTertiaryContainer">#192A26</color>
+    <color name="ja_crimson_error">#BA1A1A</color>
+    <color name="ja_crimson_onError">#FFFFFF</color>
+    <color name="ja_crimson_errorContainer">#FFDAD6</color>
+    <color name="ja_crimson_onErrorContainer">#410002</color>
+    <color name="ja_crimson_background">#FBFAFF</color>
+    <color name="ja_crimson_onBackground">#16161C</color>
+    <color name="ja_crimson_surface">#FBFAFF</color>
+    <color name="ja_crimson_onSurface">#16161C</color>
+    <color name="ja_crimson_surfaceVariant">#EEEDF4</color>
+    <color name="ja_crimson_onSurfaceVariant">#4A4A57</color>
+    <color name="ja_crimson_outline">#7A7A88</color>
+    <color name="ja_crimson_outlineVariant">#D6D5E0</color>
+    <color name="ja_crimson_scrim">#000000</color>
+    <color name="ja_crimson_inverseSurface">#2C2C34</color>
+    <color name="ja_crimson_inverseOnSurface">#F2F1F7</color>
+    <color name="ja_crimson_inversePrimary">#FF7A7A</color>
+    <color name="ja_crimson_surfaceDim">#DCDBE4</color>
+    <color name="ja_crimson_surfaceBright">#FBFAFF</color>
+    <color name="ja_crimson_surfaceContainerLowest">#FFFFFF</color>
+    <color name="ja_crimson_surfaceContainerLow">#F6F5FB</color>
+    <color name="ja_crimson_surfaceContainer">#F0EFF6</color>
+    <color name="ja_crimson_surfaceContainerHigh">#EAE9F1</color>
+    <color name="ja_crimson_surfaceContainerHighest">#E4E3EC</color>
+</resources>

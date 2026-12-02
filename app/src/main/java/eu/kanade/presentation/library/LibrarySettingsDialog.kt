@@ -15,12 +15,17 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalContext
 import eu.kanade.presentation.components.TabbedDialog
 import eu.kanade.presentation.components.TabbedDialogPaddings
 import eu.kanade.tachiyomi.ui.library.LibrarySettingsViewModel
 import eu.kanade.tachiyomi.util.system.isReleaseBuildType
+import eu.kanade.tachiyomi.util.system.toast
+import mihon.feature.library.genres.GenreFilterSection
 import mihon.icons.materialsymbols.MaterialSymbols
 import mihon.icons.materialsymbols.rounded.Refresh
+import tachiyomi.core.common.i18n.pluralStringResource
+import tachiyomi.core.common.i18n.stringResource
 import tachiyomi.core.common.preference.TriState
 import tachiyomi.domain.category.model.Category
 import tachiyomi.domain.library.model.LibraryDisplayMode
@@ -151,6 +156,31 @@ private fun ColumnScope.FilterPage(
             }
         }
     }
+
+    val context = LocalContext.current
+    val genres by viewModel.genresFlow.collectAsState()
+    val includedGenres by viewModel.libraryPreferences.filterGenresIncluded.collectAsState()
+    val excludedGenres by viewModel.libraryPreferences.filterGenresExcluded.collectAsState()
+    val genresMatchAll by viewModel.libraryPreferences.filterGenresMatchAll.collectAsState()
+    GenreFilterSection(
+        genres = genres,
+        included = includedGenres,
+        excluded = excludedGenres,
+        matchAll = genresMatchAll,
+        onToggle = viewModel::toggleGenre,
+        onMatchAllChange = viewModel::setGenreMatchAll,
+        onClear = viewModel::clearGenres,
+        onSaveAsCategory = { name ->
+            viewModel.saveGenresAsCategory(name) { added ->
+                val message = if (added < 0) {
+                    context.stringResource(MR.strings.genre_filter_save_category_failed)
+                } else {
+                    context.pluralStringResource(MR.plurals.genre_filter_saved_category, added, added, name.trim())
+                }
+                context.toast(message)
+            }
+        },
+    )
 }
 
 @Composable
@@ -284,6 +314,10 @@ private fun ColumnScope.DisplayPage(
     CheckboxItem(
         label = stringResource(MR.strings.action_display_show_continue_reading_button),
         pref = viewModel.libraryPreferences.showContinueReadingButton,
+    )
+    CheckboxItem(
+        label = stringResource(MR.strings.action_display_continue_reading_row),
+        pref = viewModel.libraryPreferences.showContinueReadingRow,
     )
 
     HeadingItem(MR.strings.tabs_header)

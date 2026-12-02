@@ -29,6 +29,13 @@ class ThemingDelegateImpl : ThemingDelegate {
 private val themeResources: Map<AppTheme, Int> = mapOf(
     AppTheme.MONET to R.style.Theme_Tachiyomi_Monet,
     AppTheme.JA to R.style.Theme_Tachiyomi_Ja,
+    AppTheme.JA_OCEAN to R.style.Theme_Tachiyomi_JaOcean,
+    AppTheme.JA_SUNSET to R.style.Theme_Tachiyomi_JaSunset,
+    AppTheme.JA_ROSE to R.style.Theme_Tachiyomi_JaRose,
+    AppTheme.JA_FOREST to R.style.Theme_Tachiyomi_JaForest,
+    AppTheme.JA_SKY to R.style.Theme_Tachiyomi_JaSky,
+    AppTheme.JA_CRIMSON to R.style.Theme_Tachiyomi_JaCrimson,
+    AppTheme.JA_MONO to R.style.Theme_Tachiyomi_JaMono,
     AppTheme.CATPPUCCIN to R.style.Theme_Tachiyomi_Catppuccin,
     AppTheme.TOKYONIGHT to R.style.Theme_Tachiyomi_TokyoNight,
     AppTheme.GREEN_APPLE to R.style.Theme_Tachiyomi_GreenApple,

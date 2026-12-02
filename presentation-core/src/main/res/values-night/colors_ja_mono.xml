@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Colors for the JA Mono theme -->
+<resources>
+    <color name="ja_mono_primary">#D4D4DE</color>
+    <color name="ja_mono_onPrimary">#202021</color>
+    <color name="ja_mono_primaryContainer">#3A3A3F</color>
+    <color name="ja_mono_onPrimaryContainer">#EEEEF2</color>
+    <color name="ja_mono_secondary">#D4D4DE</color>
+    <color name="ja_mono_onSecondary">#202021</color>
+    <color name="ja_mono_secondaryContainer">#3A3A3F</color>
+    <color name="ja_mono_onSecondaryContainer">#E7E7ED</color>
+    <color name="ja_mono_tertiary">#7DD3C0</color>
+    <color name="ja_mono_onTertiary">#192A26</color>
+    <color name="ja_mono_tertiaryContainer">#2A3F3E</color>
+    <color name="ja_mono_onTertiaryContainer">#BEE9E0</color>
+    <color name="ja_mono_error">#FF8A80</color>
+    <color name="ja_mono_onError">#3A0A07</color>
+    <color name="ja_mono_errorContainer">#3A2224</color>
+    <color name="ja_mono_onErrorContainer">#FFB3AC</color>
+    <color name="ja_mono_background">#0E0E12</color>
+    <color name="ja_mono_onBackground">#EDEDF2</color>
+    <color name="ja_mono_surface">#0E0E12</color>
+    <color name="ja_mono_onSurface">#EDEDF2</color>
+    <color name="ja_mono_surfaceVariant">#18181F</color>
+    <color name="ja_mono_onSurfaceVariant">#A3A3B2</color>
+    <color name="ja_mono_outline">#5A5A68</color>
+    <color name="ja_mono_outlineVariant">#2C2C37</color>
+    <color name="ja_mono_scrim">#000000</color>
+    <color name="ja_mono_inverseSurface">#EDEDF2</color>
+    <color name="ja_mono_inverseOnSurface">#18181F</color>
+    <color name="ja_mono_inversePrimary">#69696E</color>
+    <color name="ja_mono_surfaceDim">#0E0E12</color>
+    <color name="ja_mono_surfaceBright">#2C2C37</color>
+    <color name="ja_mono_surfaceContainerLowest">#0B0B0E</color>
+    <color name="ja_mono_surfaceContainerLow">#15151B</color>
+    <color name="ja_mono_surfaceContainer">#18181F</color>
+    <color name="ja_mono_surfaceContainerHigh">#1E1E26</color>
+    <color name="ja_mono_surfaceContainerHighest">#26262F</color>
+</resources>

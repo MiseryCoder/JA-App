@@ -53,6 +53,10 @@ internal fun LibraryComfortableGrid(
                         sourceLanguage = libraryItem.badges.sourceLanguage,
                     )
                 },
+                readProgress = readProgressOf(
+                    readCount = libraryItem.libraryManga.readCount,
+                    totalChapters = libraryItem.libraryManga.totalChapters,
+                ),
                 onLongClick = { onLongClick(libraryItem.libraryManga) },
                 onClick = { onClick(libraryItem.libraryManga) },
                 onClickContinueReading = if (onClickContinueReading != null && libraryItem.unreadCount > 0) {

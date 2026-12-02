@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Colors for the JA Forest theme -->
+<resources>
+    <color name="ja_forest_primary">#457458</color>
+    <color name="ja_forest_onPrimary">#FFFFFF</color>
+    <color name="ja_forest_primaryContainer">#E2F5EA</color>
+    <color name="ja_forest_onPrimaryContainer">#192A20</color>
+    <color name="ja_forest_secondary">#457458</color>
+    <color name="ja_forest_onSecondary">#FFFFFF</color>
+    <color name="ja_forest_secondaryContainer">#E2F5EA</color>
+    <color name="ja_forest_onSecondaryContainer">#192A20</color>
+    <color name="ja_forest_tertiary">#645F80</color>
+    <color name="ja_forest_onTertiary">#FFFFFF</color>
+    <color name="ja_forest_tertiaryContainer">#EFECFF</color>
+    <color name="ja_forest_onTertiaryContainer">#282633</color>
+    <color name="ja_forest_error">#BA1A1A</color>
+    <color name="ja_forest_onError">#FFFFFF</color>
+    <color name="ja_forest_errorContainer">#FFDAD6</color>
+    <color name="ja_forest_onErrorContainer">#410002</color>
+    <color name="ja_forest_background">#FBFAFF</color>
+    <color name="ja_forest_onBackground">#16161C</color>
+    <color name="ja_forest_surface">#FBFAFF</color>
+    <color name="ja_forest_onSurface">#16161C</color>
+    <color name="ja_forest_surfaceVariant">#EEEDF4</color>
+    <color name="ja_forest_onSurfaceVariant">#4A4A57</color>
+    <color name="ja_forest_outline">#7A7A88</color>
+    <color name="ja_forest_outlineVariant">#D6D5E0</color>
+    <color name="ja_forest_scrim">#000000</color>
+    <color name="ja_forest_inverseSurface">#2C2C34</color>
+    <color name="ja_forest_inverseOnSurface">#F2F1F7</color>
+    <color name="ja_forest_inversePrimary">#7DD3A0</color>
+    <color name="ja_forest_surfaceDim">#DCDBE4</color>
+    <color name="ja_forest_surfaceBright">#FBFAFF</color>
+    <color name="ja_forest_surfaceContainerLowest">#FFFFFF</color>
+    <color name="ja_forest_surfaceContainerLow">#F6F5FB</color>
+    <color name="ja_forest_surfaceContainer">#F0EFF6</color>
+    <color name="ja_forest_surfaceContainerHigh">#EAE9F1</color>
+    <color name="ja_forest_surfaceContainerHighest">#E4E3EC</color>
+</resources>

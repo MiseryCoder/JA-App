@@ -251,6 +251,286 @@
         <item name="colorSurfaceContainerLowest">@color/ja_surfaceContainerLowest</item>
     </style>
 
+    <!--== JA Ocean Theme ==-->
+    <style name="Theme.Tachiyomi.JaOcean">
+        <!-- Theme Colors -->
+        <item name="colorPrimary">@color/ja_ocean_primary</item>
+        <item name="colorOnPrimary">@color/ja_ocean_onPrimary</item>
+        <item name="colorPrimaryContainer">@color/ja_ocean_primaryContainer</item>
+        <item name="colorOnPrimaryContainer">@color/ja_ocean_onPrimaryContainer</item>
+        <item name="colorPrimaryInverse">@color/ja_ocean_inversePrimary</item>
+        <item name="colorSecondary">@color/ja_ocean_secondary</item>
+        <item name="colorOnSecondary">@color/ja_ocean_onSecondary</item>
+        <item name="colorSecondaryContainer">@color/ja_ocean_secondaryContainer</item>
+        <item name="colorOnSecondaryContainer">@color/ja_ocean_onSecondaryContainer</item>
+        <item name="colorTertiary">@color/ja_ocean_tertiary</item>
+        <item name="colorOnTertiary">@color/ja_ocean_onTertiary</item>
+        <item name="colorTertiaryContainer">@color/ja_ocean_tertiaryContainer</item>
+        <item name="colorOnTertiaryContainer">@color/ja_ocean_onTertiaryContainer</item>
+        <item name="android:colorBackground">@color/ja_ocean_background</item>
+        <item name="colorOnBackground">@color/ja_ocean_onBackground</item>
+        <item name="colorSurface">@color/ja_ocean_surface</item>
+        <item name="colorOnSurface">@color/ja_ocean_onSurface</item>
+        <item name="colorSurfaceVariant">@color/ja_ocean_surfaceVariant</item>
+        <item name="colorOnSurfaceVariant">@color/ja_ocean_onSurfaceVariant</item>
+        <item name="colorSurfaceInverse">@color/ja_ocean_inverseSurface</item>
+        <item name="colorOnSurfaceInverse">@color/ja_ocean_inverseOnSurface</item>
+        <item name="colorError">@color/ja_ocean_error</item>
+        <item name="colorOnError">@color/ja_ocean_onError</item>
+        <item name="colorErrorContainer">@color/ja_ocean_errorContainer</item>
+        <item name="colorOnErrorContainer">@color/ja_ocean_onErrorContainer</item>
+        <item name="colorOutline">@color/ja_ocean_outline</item>
+        <item name="colorOutlineVariant">@color/ja_ocean_outlineVariant</item>
+        <item name="scrimBackground">@color/ja_ocean_scrim</item>
+        <item name="colorSurfaceBright">@color/ja_ocean_surfaceBright</item>
+        <item name="colorSurfaceDim">@color/ja_ocean_surfaceDim</item>
+        <item name="colorSurfaceContainer">@color/ja_ocean_surfaceContainer</item>
+        <item name="colorSurfaceContainerHigh">@color/ja_ocean_surfaceContainerHigh</item>
+        <item name="colorSurfaceContainerHighest">@color/ja_ocean_surfaceContainerHighest</item>
+        <item name="colorSurfaceContainerLow">@color/ja_ocean_surfaceContainerLow</item>
+        <item name="colorSurfaceContainerLowest">@color/ja_ocean_surfaceContainerLowest</item>
+    </style>
+
+    <!--== JA Sunset Theme ==-->
+    <style name="Theme.Tachiyomi.JaSunset">
+        <!-- Theme Colors -->
+        <item name="colorPrimary">@color/ja_sunset_primary</item>
+        <item name="colorOnPrimary">@color/ja_sunset_onPrimary</item>
+        <item name="colorPrimaryContainer">@color/ja_sunset_primaryContainer</item>
+        <item name="colorOnPrimaryContainer">@color/ja_sunset_onPrimaryContainer</item>
+        <item name="colorPrimaryInverse">@color/ja_sunset_inversePrimary</item>
+        <item name="colorSecondary">@color/ja_sunset_secondary</item>
+        <item name="colorOnSecondary">@color/ja_sunset_onSecondary</item>
+        <item name="colorSecondaryContainer">@color/ja_sunset_secondaryContainer</item>
+        <item name="colorOnSecondaryContainer">@color/ja_sunset_onSecondaryContainer</item>
+        <item name="colorTertiary">@color/ja_sunset_tertiary</item>
+        <item name="colorOnTertiary">@color/ja_sunset_onTertiary</item>
+        <item name="colorTertiaryContainer">@color/ja_sunset_tertiaryContainer</item>
+        <item name="colorOnTertiaryContainer">@color/ja_sunset_onTertiaryContainer</item>
+        <item name="android:colorBackground">@color/ja_sunset_background</item>
+        <item name="colorOnBackground">@color/ja_sunset_onBackground</item>
+        <item name="colorSurface">@color/ja_sunset_surface</item>
+        <item name="colorOnSurface">@color/ja_sunset_onSurface</item>
+        <item name="colorSurfaceVariant">@color/ja_sunset_surfaceVariant</item>
+        <item name="colorOnSurfaceVariant">@color/ja_sunset_onSurfaceVariant</item>
+        <item name="colorSurfaceInverse">@color/ja_sunset_inverseSurface</item>
+        <item name="colorOnSurfaceInverse">@color/ja_sunset_inverseOnSurface</item>
+        <item name="colorError">@color/ja_sunset_error</item>
+        <item name="colorOnError">@color/ja_sunset_onError</item>
+        <item name="colorErrorContainer">@color/ja_sunset_errorContainer</item>
+        <item name="colorOnErrorContainer">@color/ja_sunset_onErrorContainer</item>
+        <item name="colorOutline">@color/ja_sunset_outline</item>
+        <item name="colorOutlineVariant">@color/ja_sunset_outlineVariant</item>
+        <item name="scrimBackground">@color/ja_sunset_scrim</item>
+        <item name="colorSurfaceBright">@color/ja_sunset_surfaceBright</item>
+        <item name="colorSurfaceDim">@color/ja_sunset_surfaceDim</item>
+        <item name="colorSurfaceContainer">@color/ja_sunset_surfaceContainer</item>
+        <item name="colorSurfaceContainerHigh">@color/ja_sunset_surfaceContainerHigh</item>
+        <item name="colorSurfaceContainerHighest">@color/ja_sunset_surfaceContainerHighest</item>
+        <item name="colorSurfaceContainerLow">@color/ja_sunset_surfaceContainerLow</item>
+        <item name="colorSurfaceContainerLowest">@color/ja_sunset_surfaceContainerLowest</item>
+    </style>
+
+    <!--== JA Rose Theme ==-->
+    <style name="Theme.Tachiyomi.JaRose">
+        <!-- Theme Colors -->
+        <item name="colorPrimary">@color/ja_rose_primary</item>
+        <item name="colorOnPrimary">@color/ja_rose_onPrimary</item>
+        <item name="colorPrimaryContainer">@color/ja_rose_primaryContainer</item>
+        <item name="colorOnPrimaryContainer">@color/ja_rose_onPrimaryContainer</item>
+        <item name="colorPrimaryInverse">@color/ja_rose_inversePrimary</item>
+        <item name="colorSecondary">@color/ja_rose_secondary</item>
+        <item name="colorOnSecondary">@color/ja_rose_onSecondary</item>
+        <item name="colorSecondaryContainer">@color/ja_rose_secondaryContainer</item>
+        <item name="colorOnSecondaryContainer">@color/ja_rose_onSecondaryContainer</item>
+        <item name="colorTertiary">@color/ja_rose_tertiary</item>
+        <item name="colorOnTertiary">@color/ja_rose_onTertiary</item>
+        <item name="colorTertiaryContainer">@color/ja_rose_tertiaryContainer</item>
+        <item name="colorOnTertiaryContainer">@color/ja_rose_onTertiaryContainer</item>
+        <item name="android:colorBackground">@color/ja_rose_background</item>
+        <item name="colorOnBackground">@color/ja_rose_onBackground</item>
+        <item name="colorSurface">@color/ja_rose_surface</item>
+        <item name="colorOnSurface">@color/ja_rose_onSurface</item>
+        <item name="colorSurfaceVariant">@color/ja_rose_surfaceVariant</item>
+        <item name="colorOnSurfaceVariant">@color/ja_rose_onSurfaceVariant</item>
+        <item name="colorSurfaceInverse">@color/ja_rose_inverseSurface</item>
+        <item name="colorOnSurfaceInverse">@color/ja_rose_inverseOnSurface</item>
+        <item name="colorError">@color/ja_rose_error</item>
+        <item name="colorOnError">@color/ja_rose_onError</item>
+        <item name="colorErrorContainer">@color/ja_rose_errorContainer</item>
+        <item name="colorOnErrorContainer">@color/ja_rose_onErrorContainer</item>
+        <item name="colorOutline">@color/ja_rose_outline</item>
+        <item name="colorOutlineVariant">@color/ja_rose_outlineVariant</item>
+        <item name="scrimBackground">@color/ja_rose_scrim</item>
+        <item name="colorSurfaceBright">@color/ja_rose_surfaceBright</item>
+        <item name="colorSurfaceDim">@color/ja_rose_surfaceDim</item>
+        <item name="colorSurfaceContainer">@color/ja_rose_surfaceContainer</item>
+        <item name="colorSurfaceContainerHigh">@color/ja_rose_surfaceContainerHigh</item>
+        <item name="colorSurfaceContainerHighest">@color/ja_rose_surfaceContainerHighest</item>
+        <item name="colorSurfaceContainerLow">@color/ja_rose_surfaceContainerLow</item>
+        <item name="colorSurfaceContainerLowest">@color/ja_rose_surfaceContainerLowest</item>
+    </style>
+
+    <!--== JA Forest Theme ==-->
+    <style name="Theme.Tachiyomi.JaForest">
+        <!-- Theme Colors -->
+        <item name="colorPrimary">@color/ja_forest_primary</item>
+        <item name="colorOnPrimary">@color/ja_forest_onPrimary</item>
+        <item name="colorPrimaryContainer">@color/ja_forest_primaryContainer</item>
+        <item name="colorOnPrimaryContainer">@color/ja_forest_onPrimaryContainer</item>
+        <item name="colorPrimaryInverse">@color/ja_forest_inversePrimary</item>
+        <item name="colorSecondary">@color/ja_forest_secondary</item>
+        <item name="colorOnSecondary">@color/ja_forest_onSecondary</item>
+        <item name="colorSecondaryContainer">@color/ja_forest_secondaryContainer</item>
+        <item name="colorOnSecondaryContainer">@color/ja_forest_onSecondaryContainer</item>
+        <item name="colorTertiary">@color/ja_forest_tertiary</item>
+        <item name="colorOnTertiary">@color/ja_forest_onTertiary</item>
+        <item name="colorTertiaryContainer">@color/ja_forest_tertiaryContainer</item>
+        <item name="colorOnTertiaryContainer">@color/ja_forest_onTertiaryContainer</item>
+        <item name="android:colorBackground">@color/ja_forest_background</item>
+        <item name="colorOnBackground">@color/ja_forest_onBackground</item>
+        <item name="colorSurface">@color/ja_forest_surface</item>
+        <item name="colorOnSurface">@color/ja_forest_onSurface</item>
+        <item name="colorSurfaceVariant">@color/ja_forest_surfaceVariant</item>
+        <item name="colorOnSurfaceVariant">@color/ja_forest_onSurfaceVariant</item>
+        <item name="colorSurfaceInverse">@color/ja_forest_inverseSurface</item>
+        <item name="colorOnSurfaceInverse">@color/ja_forest_inverseOnSurface</item>
+        <item name="colorError">@color/ja_forest_error</item>
+        <item name="colorOnError">@color/ja_forest_onError</item>
+        <item name="colorErrorContainer">@color/ja_forest_errorContainer</item>
+        <item name="colorOnErrorContainer">@color/ja_forest_onErrorContainer</item>
+        <item name="colorOutline">@color/ja_forest_outline</item>
+        <item name="colorOutlineVariant">@color/ja_forest_outlineVariant</item>
+        <item name="scrimBackground">@color/ja_forest_scrim</item>
+        <item name="colorSurfaceBright">@color/ja_forest_surfaceBright</item>
+        <item name="colorSurfaceDim">@color/ja_forest_surfaceDim</item>
+        <item name="colorSurfaceContainer">@color/ja_forest_surfaceContainer</item>
+        <item name="colorSurfaceContainerHigh">@color/ja_forest_surfaceContainerHigh</item>
+        <item name="colorSurfaceContainerHighest">@color/ja_forest_surfaceContainerHighest</item>
+        <item name="colorSurfaceContainerLow">@color/ja_forest_surfaceContainerLow</item>
+        <item name="colorSurfaceContainerLowest">@color/ja_forest_surfaceContainerLowest</item>
+    </style>
+
+    <!--== JA Sky Theme ==-->
+    <style name="Theme.Tachiyomi.JaSky">
+        <!-- Theme Colors -->
+        <item name="colorPrimary">@color/ja_sky_primary</item>
+        <item name="colorOnPrimary">@color/ja_sky_onPrimary</item>
+        <item name="colorPrimaryContainer">@color/ja_sky_primaryContainer</item>
+        <item name="colorOnPrimaryContainer">@color/ja_sky_onPrimaryContainer</item>
+        <item name="colorPrimaryInverse">@color/ja_sky_inversePrimary</item>
+        <item name="colorSecondary">@color/ja_sky_secondary</item>
+        <item name="colorOnSecondary">@color/ja_sky_onSecondary</item>
+        <item name="colorSecondaryContainer">@color/ja_sky_secondaryContainer</item>
+        <item name="colorOnSecondaryContainer">@color/ja_sky_onSecondaryContainer</item>
+        <item name="colorTertiary">@color/ja_sky_tertiary</item>
+        <item name="colorOnTertiary">@color/ja_sky_onTertiary</item>
+        <item name="colorTertiaryContainer">@color/ja_sky_tertiaryContainer</item>
+        <item name="colorOnTertiaryContainer">@color/ja_sky_onTertiaryContainer</item>
+        <item name="android:colorBackground">@color/ja_sky_background</item>
+        <item name="colorOnBackground">@color/ja_sky_onBackground</item>
+        <item name="colorSurface">@color/ja_sky_surface</item>
+        <item name="colorOnSurface">@color/ja_sky_onSurface</item>
+        <item name="colorSurfaceVariant">@color/ja_sky_surfaceVariant</item>
+        <item name="colorOnSurfaceVariant">@color/ja_sky_onSurfaceVariant</item>
+        <item name="colorSurfaceInverse">@color/ja_sky_inverseSurface</item>
+        <item name="colorOnSurfaceInverse">@color/ja_sky_inverseOnSurface</item>
+        <item name="colorError">@color/ja_sky_error</item>
+        <item name="colorOnError">@color/ja_sky_onError</item>
+        <item name="colorErrorContainer">@color/ja_sky_errorContainer</item>
+        <item name="colorOnErrorContainer">@color/ja_sky_onErrorContainer</item>
+        <item name="colorOutline">@color/ja_sky_outline</item>
+        <item name="colorOutlineVariant">@color/ja_sky_outlineVariant</item>
+        <item name="scrimBackground">@color/ja_sky_scrim</item>
+        <item name="colorSurfaceBright">@color/ja_sky_surfaceBright</item>
+        <item name="colorSurfaceDim">@color/ja_sky_surfaceDim</item>
+        <item name="colorSurfaceContainer">@color/ja_sky_surfaceContainer</item>
+        <item name="colorSurfaceContainerHigh">@color/ja_sky_surfaceContainerHigh</item>
+        <item name="colorSurfaceContainerHighest">@color/ja_sky_surfaceContainerHighest</item>
+        <item name="colorSurfaceContainerLow">@color/ja_sky_surfaceContainerLow</item>
+        <item name="colorSurfaceContainerLowest">@color/ja_sky_surfaceContainerLowest</item>
+    </style>
+
+    <!--== JA Crimson Theme ==-->
+    <style name="Theme.Tachiyomi.JaCrimson">
+        <!-- Theme Colors -->
+        <item name="colorPrimary">@color/ja_crimson_primary</item>
+        <item name="colorOnPrimary">@color/ja_crimson_onPrimary</item>
+        <item name="colorPrimaryContainer">@color/ja_crimson_primaryContainer</item>
+        <item name="colorOnPrimaryContainer">@color/ja_crimson_onPrimaryContainer</item>
+        <item name="colorPrimaryInverse">@color/ja_crimson_inversePrimary</item>
+        <item name="colorSecondary">@color/ja_crimson_secondary</item>
+        <item name="colorOnSecondary">@color/ja_crimson_onSecondary</item>
+        <item name="colorSecondaryContainer">@color/ja_crimson_secondaryContainer</item>
+        <item name="colorOnSecondaryContainer">@color/ja_crimson_onSecondaryContainer</item>
+        <item name="colorTertiary">@color/ja_crimson_tertiary</item>
+        <item name="colorOnTertiary">@color/ja_crimson_onTertiary</item>
+        <item name="colorTertiaryContainer">@color/ja_crimson_tertiaryContainer</item>
+        <item name="colorOnTertiaryContainer">@color/ja_crimson_onTertiaryContainer</item>
+        <item name="android:colorBackground">@color/ja_crimson_background</item>
+        <item name="colorOnBackground">@color/ja_crimson_onBackground</item>
+        <item name="colorSurface">@color/ja_crimson_surface</item>
+        <item name="colorOnSurface">@color/ja_crimson_onSurface</item>
+        <item name="colorSurfaceVariant">@color/ja_crimson_surfaceVariant</item>
+        <item name="colorOnSurfaceVariant">@color/ja_crimson_onSurfaceVariant</item>
+        <item name="colorSurfaceInverse">@color/ja_crimson_inverseSurface</item>
+        <item name="colorOnSurfaceInverse">@color/ja_crimson_inverseOnSurface</item>
+        <item name="colorError">@color/ja_crimson_error</item>
+        <item name="colorOnError">@color/ja_crimson_onError</item>
+        <item name="colorErrorContainer">@color/ja_crimson_errorContainer</item>
+        <item name="colorOnErrorContainer">@color/ja_crimson_onErrorContainer</item>
+        <item name="colorOutline">@color/ja_crimson_outline</item>
+        <item name="colorOutlineVariant">@color/ja_crimson_outlineVariant</item>
+        <item name="scrimBackground">@color/ja_crimson_scrim</item>
+        <item name="colorSurfaceBright">@color/ja_crimson_surfaceBright</item>
+        <item name="colorSurfaceDim">@color/ja_crimson_surfaceDim</item>
+        <item name="colorSurfaceContainer">@color/ja_crimson_surfaceContainer</item>
+        <item name="colorSurfaceContainerHigh">@color/ja_crimson_surfaceContainerHigh</item>
+        <item name="colorSurfaceContainerHighest">@color/ja_crimson_surfaceContainerHighest</item>
+        <item name="colorSurfaceContainerLow">@color/ja_crimson_surfaceContainerLow</item>
+        <item name="colorSurfaceContainerLowest">@color/ja_crimson_surfaceContainerLowest</item>
+    </style>
+
+    <!--== JA Mono Theme ==-->
+    <style name="Theme.Tachiyomi.JaMono">
+        <!-- Theme Colors -->
+        <item name="colorPrimary">@color/ja_mono_primary</item>
+        <item name="colorOnPrimary">@color/ja_mono_onPrimary</item>
+        <item name="colorPrimaryContainer">@color/ja_mono_primaryContainer</item>
+        <item name="colorOnPrimaryContainer">@color/ja_mono_onPrimaryContainer</item>
+        <item name="colorPrimaryInverse">@color/ja_mono_inversePrimary</item>
+        <item name="colorSecondary">@color/ja_mono_secondary</item>
+        <item name="colorOnSecondary">@color/ja_mono_onSecondary</item>
+        <item name="colorSecondaryContainer">@color/ja_mono_secondaryContainer</item>
+        <item name="colorOnSecondaryContainer">@color/ja_mono_onSecondaryContainer</item>
+        <item name="colorTertiary">@color/ja_mono_tertiary</item>
+        <item name="colorOnTertiary">@color/ja_mono_onTertiary</item>
+        <item name="colorTertiaryContainer">@color/ja_mono_tertiaryContainer</item>
+        <item name="colorOnTertiaryContainer">@color/ja_mono_onTertiaryContainer</item>
+        <item name="android:colorBackground">@color/ja_mono_background</item>
+        <item name="colorOnBackground">@color/ja_mono_onBackground</item>
+        <item name="colorSurface">@color/ja_mono_surface</item>
+        <item name="colorOnSurface">@color/ja_mono_onSurface</item>
+        <item name="colorSurfaceVariant">@color/ja_mono_surfaceVariant</item>
+        <item name="colorOnSurfaceVariant">@color/ja_mono_onSurfaceVariant</item>
+        <item name="colorSurfaceInverse">@color/ja_mono_inverseSurface</item>
+        <item name="colorOnSurfaceInverse">@color/ja_mono_inverseOnSurface</item>
+        <item name="colorError">@color/ja_mono_error</item>
+        <item name="colorOnError">@color/ja_mono_onError</item>
+        <item name="colorErrorContainer">@color/ja_mono_errorContainer</item>
+        <item name="colorOnErrorContainer">@color/ja_mono_onErrorContainer</item>
+        <item name="colorOutline">@color/ja_mono_outline</item>
+        <item name="colorOutlineVariant">@color/ja_mono_outlineVariant</item>
+        <item name="scrimBackground">@color/ja_mono_scrim</item>
+        <item name="colorSurfaceBright">@color/ja_mono_surfaceBright</item>
+        <item name="colorSurfaceDim">@color/ja_mono_surfaceDim</item>
+        <item name="colorSurfaceContainer">@color/ja_mono_surfaceContainer</item>
+        <item name="colorSurfaceContainerHigh">@color/ja_mono_surfaceContainerHigh</item>
+        <item name="colorSurfaceContainerHighest">@color/ja_mono_surfaceContainerHighest</item>
+        <item name="colorSurfaceContainerLow">@color/ja_mono_surfaceContainerLow</item>
+        <item name="colorSurfaceContainerLowest">@color/ja_mono_surfaceContainerLowest</item>
+    </style>
+
     <!--== Lavender Theme ==-->
     <style name="Theme.Tachiyomi.Lavender">
         <!-- Theme Colors -->
