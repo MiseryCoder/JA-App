@@ -43,6 +43,7 @@ fun TabbedDialog(
     modifier: Modifier = Modifier,
     tabOverflowMenuContent: (@Composable ColumnScope.(() -> Unit) -> Unit)? = null,
     pagerState: PagerState = rememberPagerState { tabTitles.size },
+    footer: (@Composable (page: Int) -> Unit)? = null,
     content: @Composable (Int) -> Unit,
 ) {
     AdaptiveSheet(
@@ -71,12 +72,16 @@ fun TabbedDialog(
                 tabOverflowMenuContent?.let { MoreMenu(it) }
             }
 
+            // The pages scroll; a footer stays fixed under them, above the navigation bar
             HorizontalPager(
-                modifier = Modifier.animateContentSize(),
+                modifier = Modifier
+                    .weight(1f, fill = false)
+                    .animateContentSize(),
                 state = pagerState,
                 verticalAlignment = Alignment.Top,
                 pageContent = { page -> content(page) },
             )
+            footer?.invoke(pagerState.currentPage)
         }
     }
 }

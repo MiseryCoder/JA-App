@@ -5,8 +5,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.calculateEndPadding
-import androidx.compose.foundation.layout.calculateStartPadding
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -24,11 +22,10 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalLayoutDirection
-import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.unit.dp
@@ -37,21 +34,22 @@ import eu.kanade.presentation.components.AppBar
 import eu.kanade.presentation.components.AppBarActions
 import eu.kanade.presentation.components.AppBarTitle
 import eu.kanade.presentation.components.JaCard
+import eu.kanade.presentation.components.ListSkeleton
+import eu.kanade.presentation.components.ScreenStatusBanners
 import eu.kanade.presentation.components.SearchToolbar
 import eu.kanade.presentation.components.relativeDateText
 import eu.kanade.presentation.history.components.HistoryItem
 import eu.kanade.presentation.manga.components.MangaCover
 import eu.kanade.presentation.theme.TachiyomiPreviewTheme
 import eu.kanade.presentation.util.formatChapterNumber
-import eu.kanade.presentation.util.isTabletUi
 import eu.kanade.presentation.util.rememberIs24HourSystem
 import eu.kanade.tachiyomi.ui.history.HistoryViewModel
 import eu.kanade.tachiyomi.util.lang.toTimestampString
 import kotlinx.datetime.LocalDate
 import mihon.app.di.appGraph
 import mihon.icons.materialsymbols.MaterialSymbols
+import mihon.icons.materialsymbols.automirroredrounded.ChromeReaderMode
 import mihon.icons.materialsymbols.rounded.DeleteSweep
-import mihon.icons.materialsymbols.roundedfilled.PlayArrow
 import tachiyomi.domain.history.model.HistoryWithRelations
 import tachiyomi.i18n.MR
 import tachiyomi.presentation.core.components.FastScrollLazyColumn
@@ -59,7 +57,6 @@ import tachiyomi.presentation.core.components.ListGroupHeader
 import tachiyomi.presentation.core.components.material.Scaffold
 import tachiyomi.presentation.core.i18n.stringResource
 import tachiyomi.presentation.core.screens.EmptyScreen
-import tachiyomi.presentation.core.screens.LoadingScreen
 import tachiyomi.presentation.core.util.collectAsState
 
 @Composable
@@ -71,6 +68,7 @@ fun HistoryScreen(
     onClickResume: (mangaId: Long, chapterId: Long) -> Unit,
     onClickFavorite: (mangaId: Long) -> Unit,
     onDialogChange: (HistoryViewModel.Dialog?) -> Unit,
+    onSwipeRemove: (HistoryWithRelations) -> Unit = {},
 ) {
     Scaffold(
         topBar = { scrollBehavior ->
@@ -98,7 +96,7 @@ fun HistoryScreen(
     ) { contentPadding ->
         state.list.let {
             if (it == null) {
-                LoadingScreen(Modifier.padding(contentPadding))
+                ListSkeleton(contentPadding = contentPadding)
             } else if (it.isEmpty()) {
                 val msg = if (!state.searchQuery.isNullOrEmpty()) {
                     MR.strings.no_results_found
@@ -118,6 +116,7 @@ fun HistoryScreen(
                     onClickResume = { history -> onClickResume(history.mangaId, history.chapterId) },
                     onClickDelete = { item -> onDialogChange(HistoryViewModel.Dialog.Delete(item)) },
                     onClickFavorite = { history -> onClickFavorite(history.mangaId) },
+                    onSwipeRemove = onSwipeRemove,
                 )
             }
         }
@@ -133,6 +132,7 @@ private fun HistoryScreenContent(
     onClickResume: (HistoryWithRelations) -> Unit,
     onClickDelete: (HistoryWithRelations) -> Unit,
     onClickFavorite: (HistoryWithRelations) -> Unit,
+    onSwipeRemove: (HistoryWithRelations) -> Unit,
 ) {
     val context = LocalContext.current
     val locale = LocalLocale.current
@@ -143,48 +143,18 @@ private fun HistoryScreenContent(
     }
 
     val latest = remember(history) { history.firstNotNullOfOrNull { (it as? HistoryUiModel.Item)?.item } }
-    val tabletUi = isTabletUi()
-    val layoutDirection = LocalLayoutDirection.current
-    // On a tablet the series read last gets a column of its own beside the list
-    val sideCard = tabletUi && showContinueCard && latest != null
-
-    Row(
-        modifier = if (sideCard) {
-            Modifier.padding(
-                top = contentPadding.calculateTopPadding(),
-                start = contentPadding.calculateStartPadding(layoutDirection),
-                end = contentPadding.calculateEndPadding(layoutDirection),
-            )
-        } else {
-            Modifier
-        },
-    ) {
-        if (sideCard && latest != null) {
-            HistoryContinueCard(
-                history = latest,
-                timeFormatter = timeFormatter,
-                onClickCover = { onClickCover(latest) },
-                onClickResume = { onClickResume(latest) },
-                stacked = true,
-                modifier = Modifier.width(300.dp),
-            )
-        }
-        HistoryList(
-            history = history,
-            latest = if (showContinueCard && !sideCard) latest else null,
-            timeFormatter = timeFormatter,
-            contentPadding = if (sideCard) {
-                PaddingValues(bottom = contentPadding.calculateBottomPadding())
-            } else {
-                contentPadding
-            },
-            onClickCover = onClickCover,
-            onClickResume = onClickResume,
-            onClickDelete = onClickDelete,
-            onClickFavorite = onClickFavorite,
-            modifier = Modifier.weight(1f),
-        )
-    }
+    // The series read last sits on top, on phones and tablets alike
+    HistoryList(
+        history = history,
+        latest = if (showContinueCard) latest else null,
+        timeFormatter = timeFormatter,
+        contentPadding = contentPadding,
+        onClickCover = onClickCover,
+        onClickResume = onClickResume,
+        onClickDelete = onClickDelete,
+        onClickFavorite = onClickFavorite,
+        onSwipeRemove = onSwipeRemove,
+    )
 }
 
 @Composable
@@ -197,12 +167,16 @@ private fun HistoryList(
     onClickResume: (HistoryWithRelations) -> Unit,
     onClickDelete: (HistoryWithRelations) -> Unit,
     onClickFavorite: (HistoryWithRelations) -> Unit,
+    onSwipeRemove: (HistoryWithRelations) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     FastScrollLazyColumn(
         modifier = modifier,
         contentPadding = contentPadding,
     ) {
+        item(key = "history-status") {
+            ScreenStatusBanners(offlineText = stringResource(MR.strings.history_offline))
+        }
         if (latest != null) {
             item(key = "history-continue") {
                 HistoryContinueCard(
@@ -242,6 +216,7 @@ private fun HistoryList(
                         onClickResume = { onClickResume(value) },
                         onClickDelete = { onClickDelete(value) },
                         onClickFavorite = { onClickFavorite(value) },
+                        onSwipeRemove = { onSwipeRemove(value) },
                     )
                 }
             }
@@ -302,7 +277,7 @@ private fun HistoryContinueCard(
             }
             Button(onClick = onClickResume, modifier = Modifier.fillMaxWidth()) {
                 Icon(
-                    imageVector = MaterialSymbols.RoundedFilled.PlayArrow,
+                    imageVector = MaterialSymbols.AutoMirroredRounded.ChromeReaderMode,
                     contentDescription = null,
                     modifier = Modifier.size(18.dp),
                 )
@@ -351,7 +326,7 @@ private fun HistoryContinueCard(
                     modifier = Modifier.fillMaxWidth(),
                 ) {
                     Icon(
-                        imageVector = MaterialSymbols.RoundedFilled.PlayArrow,
+                        imageVector = MaterialSymbols.AutoMirroredRounded.ChromeReaderMode,
                         contentDescription = null,
                         modifier = Modifier.size(18.dp),
                     )

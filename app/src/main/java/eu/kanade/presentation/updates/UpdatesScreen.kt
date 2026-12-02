@@ -2,18 +2,15 @@ package eu.kanade.presentation.updates
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.calculateEndPadding
-import androidx.compose.foundation.layout.calculateStartPadding
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
@@ -21,6 +18,7 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBarScrollBehavior
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -30,7 +28,6 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.util.fastAll
@@ -38,6 +35,8 @@ import androidx.compose.ui.util.fastAny
 import eu.kanade.presentation.components.AppBar
 import eu.kanade.presentation.components.AppBarActions
 import eu.kanade.presentation.components.JaCard
+import eu.kanade.presentation.components.ListSkeleton
+import eu.kanade.presentation.components.ScreenStatusBanners
 import eu.kanade.presentation.manga.components.ChapterDownloadAction
 import eu.kanade.presentation.manga.components.MangaBottomActionMenu
 import eu.kanade.presentation.util.isTabletUi
@@ -61,7 +60,7 @@ import tachiyomi.presentation.core.components.material.PullRefresh
 import tachiyomi.presentation.core.components.material.Scaffold
 import tachiyomi.presentation.core.i18n.stringResource
 import tachiyomi.presentation.core.screens.EmptyScreen
-import tachiyomi.presentation.core.screens.LoadingScreen
+import tachiyomi.presentation.core.screens.EmptyScreenAction
 import tachiyomi.presentation.core.theme.active
 import kotlin.time.Duration.Companion.seconds
 
@@ -116,7 +115,7 @@ fun UpdateScreen(
         snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
     ) { contentPadding ->
         when {
-            state.isLoading -> LoadingScreen(Modifier.padding(contentPadding))
+            state.isLoading -> ListSkeleton(contentPadding = contentPadding)
             else -> {
                 var isRefreshing by remember { mutableStateOf(false) }
 
@@ -141,6 +140,7 @@ fun UpdateScreen(
                                 .fillMaxSize(),
                         ) {
                             UpdatesLastUpdatedHeader(lastUpdated = lastUpdated)
+                            ScreenStatusBanners(offlineText = stringResource(MR.strings.updates_offline))
                             EmptyScreen(
                                 stringRes = if (hasActiveFilters) {
                                     MR.strings.error_no_match
@@ -148,6 +148,17 @@ fun UpdateScreen(
                                     MR.strings.information_no_recent
                                 },
                                 modifier = Modifier.weight(1f),
+                                actions = if (hasActiveFilters) {
+                                    null
+                                } else {
+                                    listOf(
+                                        EmptyScreenAction(
+                                            stringRes = MR.strings.updates_check_now,
+                                            icon = MaterialSymbols.Rounded.Refresh,
+                                            onClick = { scope.launch { onUpdateLibrary() } },
+                                        ),
+                                    )
+                                },
                             )
                         }
                     } else {
@@ -165,61 +176,31 @@ fun UpdateScreen(
                             onMultiMarkAsReadClicked(state.items.filter { !it.update.read }, true)
                         }
                         val tabletUi = isTabletUi()
-                        val layoutDirection = LocalLayoutDirection.current
 
-                        // On a tablet the summary stays in a column of its own beside the list
-                        Row(
-                            modifier = if (tabletUi) {
-                                Modifier.padding(
-                                    top = contentPadding.calculateTopPadding(),
-                                    start = contentPadding.calculateStartPadding(layoutDirection),
-                                    end = contentPadding.calculateEndPadding(layoutDirection),
-                                )
-                            } else {
-                                Modifier
-                            },
-                        ) {
-                            if (tabletUi) {
+                        FastScrollLazyColumn(contentPadding = contentPadding) {
+                            item(key = "updates-status") {
+                                ScreenStatusBanners(offlineText = stringResource(MR.strings.updates_offline))
+                            }
+                            item(key = "updates-summary") {
                                 UpdatesSummaryCard(
                                     unreadCount = unreadCount,
                                     lastUpdated = lastUpdated,
                                     onRefresh = onRefresh,
                                     onDownloadAll = onDownloadAll,
                                     onMarkAllRead = onMarkAllRead,
-                                    stacked = true,
-                                    modifier = Modifier.width(300.dp),
+                                    wide = tabletUi,
+                                    modifier = Modifier.animateItem(fadeInSpec = null, fadeOutSpec = null),
                                 )
                             }
-                            FastScrollLazyColumn(
-                                modifier = Modifier.weight(1f),
-                                contentPadding = if (tabletUi) {
-                                    PaddingValues(bottom = contentPadding.calculateBottomPadding())
-                                } else {
-                                    contentPadding
-                                },
-                            ) {
-                                if (!tabletUi) {
-                                    item(key = "updates-summary") {
-                                        UpdatesSummaryCard(
-                                            unreadCount = unreadCount,
-                                            lastUpdated = lastUpdated,
-                                            onRefresh = onRefresh,
-                                            onDownloadAll = onDownloadAll,
-                                            onMarkAllRead = onMarkAllRead,
-                                            modifier = Modifier.animateItem(fadeInSpec = null, fadeOutSpec = null),
-                                        )
-                                    }
-                                }
 
-                                updatesUiItems(
-                                    uiModels = state.getUiModel(),
-                                    selectionMode = state.selectionMode,
-                                    onUpdateSelected = onUpdateSelected,
-                                    onClickCover = onClickCover,
-                                    onClickUpdate = onOpenChapter,
-                                    onDownloadChapter = onDownloadChapter,
-                                )
-                            }
+                            updatesUiItems(
+                                uiModels = state.getUiModel(),
+                                selectionMode = state.selectionMode,
+                                onUpdateSelected = onUpdateSelected,
+                                onClickCover = onClickCover,
+                                onClickUpdate = onOpenChapter,
+                                onDownloadChapter = onDownloadChapter,
+                            )
                         }
                     }
                 }
@@ -230,6 +211,8 @@ fun UpdateScreen(
 
 /**
  * Opens the list: how many chapters are waiting, when the library was last checked, and actions for all of them.
+ * Neither action is filled: reading is the main job here, so the bulk actions stay quiet next to the chapters.
+ * On a tablet everything sits on one line.
  */
 @Composable
 private fun UpdatesSummaryCard(
@@ -239,91 +222,69 @@ private fun UpdatesSummaryCard(
     onDownloadAll: () -> Unit,
     onMarkAllRead: () -> Unit,
     modifier: Modifier = Modifier,
-    stacked: Boolean = false,
+    wide: Boolean = false,
 ) {
-    JaCard(modifier = modifier.fillMaxWidth()) {
-        if (stacked) {
-            // A narrow column beside the list: everything one under the other
-            Text(
-                text = unreadCount.toString(),
-                style = MaterialTheme.typography.displayMedium,
-                fontWeight = FontWeight.Bold,
-            )
-            Text(
-                text = stringResource(MR.strings.updates_summary_unread),
-                style = MaterialTheme.typography.bodyLarge,
-            )
-            OutlinedButton(onClick = onRefresh, modifier = Modifier.fillMaxWidth()) {
-                Icon(
-                    imageVector = MaterialSymbols.Rounded.Refresh,
-                    contentDescription = null,
-                    modifier = Modifier.size(16.dp),
-                )
-                Spacer(modifier = Modifier.width(6.dp))
-                Text(text = stringResource(MR.strings.updates_checked_ago, relativeTimeSpanString(lastUpdated)))
-            }
-            Button(onClick = onDownloadAll, enabled = unreadCount > 0, modifier = Modifier.fillMaxWidth()) {
-                Icon(
-                    imageVector = MaterialSymbols.Rounded.Download,
-                    contentDescription = null,
-                    modifier = Modifier.size(18.dp),
-                )
-                Spacer(modifier = Modifier.width(8.dp))
-                Text(text = stringResource(MR.strings.action_download_all))
-            }
-            OutlinedButton(onClick = onMarkAllRead, enabled = unreadCount > 0, modifier = Modifier.fillMaxWidth()) {
-                Text(text = stringResource(MR.strings.action_mark_all_read))
-            }
-            return@JaCard
-        }
-        Row(verticalAlignment = Alignment.Top) {
-            Column(modifier = Modifier.weight(1f)) {
+    val count: @Composable () -> Unit = {
+        Column {
+            Row(verticalAlignment = Alignment.Bottom) {
                 Text(
                     text = unreadCount.toString(),
-                    style = MaterialTheme.typography.displaySmall,
+                    style = MaterialTheme.typography.headlineLarge,
                     fontWeight = FontWeight.Bold,
                 )
+                Spacer(modifier = Modifier.width(8.dp))
                 Text(
                     text = stringResource(MR.strings.updates_summary_unread),
-                    style = MaterialTheme.typography.bodyMedium,
+                    style = MaterialTheme.typography.bodyLarge,
+                    modifier = Modifier.padding(bottom = 4.dp),
                 )
             }
-            OutlinedButton(
-                onClick = onRefresh,
-                contentPadding = PaddingValues(horizontal = 12.dp),
-            ) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
                 Icon(
                     imageVector = MaterialSymbols.Rounded.Refresh,
                     contentDescription = null,
                     modifier = Modifier.size(16.dp),
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
                 Spacer(modifier = Modifier.width(6.dp))
                 Text(
                     text = stringResource(MR.strings.updates_checked_ago, relativeTimeSpanString(lastUpdated)),
-                    style = MaterialTheme.typography.labelMedium,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
+                TextButton(onClick = onRefresh) {
+                    Text(text = stringResource(MR.strings.updates_check_now))
+                }
             }
         }
-        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            Button(
-                onClick = onDownloadAll,
-                enabled = unreadCount > 0,
-                modifier = Modifier.weight(1f),
-            ) {
-                Icon(
-                    imageVector = MaterialSymbols.Rounded.Download,
-                    contentDescription = null,
-                    modifier = Modifier.size(18.dp),
-                )
-                Spacer(modifier = Modifier.width(8.dp))
-                Text(text = stringResource(MR.strings.action_download_all))
+    }
+    val actions: @Composable () -> Unit = {
+        TextButton(onClick = onMarkAllRead, enabled = unreadCount > 0) {
+            Text(text = stringResource(MR.strings.action_mark_all_read))
+        }
+        OutlinedButton(onClick = onDownloadAll, enabled = unreadCount > 0) {
+            Icon(
+                imageVector = MaterialSymbols.Rounded.Download,
+                contentDescription = null,
+                modifier = Modifier.size(18.dp),
+            )
+            Spacer(modifier = Modifier.width(8.dp))
+            Text(text = stringResource(MR.strings.action_download_all))
+        }
+    }
+    JaCard(modifier = modifier.fillMaxWidth()) {
+        if (wide) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Box(modifier = Modifier.weight(1f)) { count() }
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) { actions() }
             }
-            OutlinedButton(
-                onClick = onMarkAllRead,
-                enabled = unreadCount > 0,
-                modifier = Modifier.weight(1f),
+        } else {
+            count()
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End),
             ) {
-                Text(text = stringResource(MR.strings.action_mark_all_read))
+                actions()
             }
         }
     }

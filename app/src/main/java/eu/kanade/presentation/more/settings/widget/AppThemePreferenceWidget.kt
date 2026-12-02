@@ -36,6 +36,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
@@ -108,15 +109,25 @@ private fun AppThemesList(
 
                 Spacer(modifier = Modifier.height(8.dp))
 
+                val selected = currentTheme == appTheme
                 Text(
                     text = stringResource(appTheme.titleRes!!),
                     modifier = Modifier
                         .fillMaxWidth()
-                        .secondaryItemAlpha(),
+                        .then(if (selected) Modifier else Modifier.secondaryItemAlpha()),
                     textAlign = TextAlign.Center,
                     maxLines = 2,
                     minLines = 2,
                     style = MaterialTheme.typography.bodyMedium,
+                    fontWeight = if (selected) FontWeight.SemiBold else null,
+                )
+                // The chosen one also says so in words, not only with its outline and tick
+                Text(
+                    text = if (selected) stringResource(MR.strings.selected) else "",
+                    modifier = Modifier.fillMaxWidth(),
+                    textAlign = TextAlign.Center,
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.primary,
                 )
             }
         }

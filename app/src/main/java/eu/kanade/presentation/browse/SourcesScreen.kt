@@ -4,11 +4,13 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
@@ -28,12 +30,17 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import eu.kanade.presentation.browse.components.BaseSourceItem
 import eu.kanade.presentation.components.JaCard
 import eu.kanade.presentation.components.JaIconTile
+import eu.kanade.presentation.components.ListSkeleton
+import eu.kanade.presentation.components.ScreenStatusBanners
 import eu.kanade.presentation.util.isTabletUi
 import eu.kanade.presentation.util.relativeTimeSpanString
 import eu.kanade.tachiyomi.ui.browse.source.SourcesViewModel
@@ -42,9 +49,11 @@ import eu.kanade.tachiyomi.util.system.LocaleHelper
 import mihon.feature.sourcehealth.SourceHealth
 import mihon.feature.sourcehealth.SourceHealthBadge
 import mihon.feature.sourcehealth.color
-import mihon.icons.materialsymbols.rounded.QueryStats
+import mihon.feature.sourcehealth.icon
+import mihon.feature.sourcehealth.label
 import mihon.icons.materialsymbols.MaterialSymbols
 import mihon.icons.materialsymbols.rounded.Keep
+import mihon.icons.materialsymbols.rounded.QueryStats
 import mihon.icons.materialsymbols.roundedfilled.Keep
 import tachiyomi.domain.source.model.Pin
 import tachiyomi.domain.source.model.Source
@@ -55,7 +64,6 @@ import tachiyomi.presentation.core.components.material.padding
 import tachiyomi.presentation.core.components.material.topSmallPaddingValues
 import tachiyomi.presentation.core.i18n.stringResource
 import tachiyomi.presentation.core.screens.EmptyScreen
-import tachiyomi.presentation.core.screens.LoadingScreen
 import tachiyomi.presentation.core.theme.header
 import tachiyomi.presentation.core.util.plus
 import tachiyomi.presentation.core.util.secondaryItemAlpha
@@ -72,7 +80,7 @@ fun SourcesScreen(
     onCheckAllHealth: () -> Unit = {},
 ) {
     when {
-        state.isLoading -> LoadingScreen(Modifier.padding(contentPadding))
+        state.isLoading -> ListSkeleton(contentPadding = contentPadding)
         state.isEmpty -> EmptyScreen(
             stringRes = MR.strings.source_empty_screen,
             modifier = Modifier.padding(contentPadding),
@@ -90,6 +98,9 @@ fun SourcesScreen(
             ScrollbarLazyColumn(
                 contentPadding = contentPadding + topSmallPaddingValues,
             ) {
+                item(key = "sources-status", contentType = "status") {
+                    ScreenStatusBanners(offlineText = stringResource(MR.strings.browse_offline))
+                }
                 item(key = "source-health-summary", contentType = "health") {
                     SourceHealthSummaryCard(
                         items = state.items,
@@ -155,6 +166,9 @@ private fun SourcesGrid(
         horizontalArrangement = Arrangement.spacedBy(10.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
+        item(key = "sources-status", span = { GridItemSpan(maxLineSpan) }, contentType = "status") {
+            ScreenStatusBanners(offlineText = stringResource(MR.strings.browse_offline))
+        }
         item(key = "source-health-summary", span = { GridItemSpan(maxLineSpan) }, contentType = "health") {
             SourceHealthSummaryCard(
                 items = state.items,
@@ -281,18 +295,52 @@ private fun SourceHealthSummaryCard(
                     ) {}
                 }
             }
-            Text(
-                text = stringResource(
-                    MR.strings.source_health_summary,
-                    counts[SourceHealth.Status.WORKING] ?: 0,
-                    counts[SourceHealth.Status.SLOW] ?: 0,
-                    counts[SourceHealth.Status.BROKEN] ?: 0,
-                    unchecked,
-                ),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            // A legend under the bar: each state with its icon, word and count
+            val summary = stringResource(
+                MR.strings.source_health_summary,
+                counts[SourceHealth.Status.WORKING] ?: 0,
+                counts[SourceHealth.Status.SLOW] ?: 0,
+                counts[SourceHealth.Status.BROKEN] ?: 0,
+                unchecked,
             )
+            FlowRow(
+                modifier = Modifier.semantics(mergeDescendants = true) { contentDescription = summary },
+                horizontalArrangement = Arrangement.spacedBy(16.dp),
+                verticalArrangement = Arrangement.spacedBy(4.dp),
+            ) {
+                SourceHealth.Status.entries.forEach { status ->
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(4.dp),
+                    ) {
+                        Icon(
+                            imageVector = status.icon(),
+                            contentDescription = null,
+                            tint = status.color(),
+                            modifier = Modifier.size(15.dp),
+                        )
+                        Text(
+                            text = "${counts[status] ?: 0} ${stringResource(status.label()).lowercase()}",
+                            style = MaterialTheme.typography.bodySmall,
+                            fontWeight = FontWeight.SemiBold,
+                            color = status.color(),
+                        )
+                    }
+                }
+                if (unchecked > 0) {
+                    Text(
+                        text = stringResource(MR.strings.source_health_unchecked_count, unchecked),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+            }
         }
+        Text(
+            text = stringResource(MR.strings.sources_tap_hint),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
     }
 }
 
@@ -335,7 +383,8 @@ private fun SourceItem(
                     text = source.name,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
-                    style = MaterialTheme.typography.bodyMedium,
+                    style = MaterialTheme.typography.bodyLarge,
+                    fontWeight = FontWeight.SemiBold,
                 )
                 if (sourceLangString != null) {
                     Text(
@@ -353,7 +402,7 @@ private fun SourceItem(
             if (source.supportsLatest) {
                 TextButton(onClick = { onClickItem(source, Listing.Latest) }) {
                     Text(
-                        text = stringResource(MR.strings.latest),
+                        text = stringResource(MR.strings.latest_releases),
                         style = LocalTextStyle.current.copy(
                             color = MaterialTheme.colorScheme.primary,
                         ),

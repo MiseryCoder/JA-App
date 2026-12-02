@@ -90,6 +90,24 @@ class LibrarySettingsViewModel(
         }
     }
 
+    /**
+     * Turns every filter back to Any: status, trackers, types and genres.
+     */
+    fun resetFilters() {
+        with(libraryPreferences) {
+            listOf(
+                filterDownloaded,
+                filterUnread,
+                filterStarted,
+                filterBookmarked,
+                filterCompleted,
+                filterIntervalCustom,
+            ).forEach { it.set(TriState.DISABLED) }
+            trackersFlow.value.forEach { filterTracking(it.id.toInt()).set(TriState.DISABLED) }
+        }
+        clearGenres()
+    }
+
     fun setGenreMatchAll(matchAll: Boolean) {
         libraryPreferences.filterGenresMatchAll.set(matchAll)
     }

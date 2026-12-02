@@ -45,6 +45,8 @@ import tachiyomi.domain.chapter.model.Chapter
 import tachiyomi.domain.history.interactor.GetHistory
 import tachiyomi.domain.history.interactor.GetNextChapters
 import tachiyomi.domain.history.interactor.RemoveHistory
+import tachiyomi.domain.history.interactor.UpsertHistory
+import tachiyomi.domain.history.model.HistoryUpdate
 import tachiyomi.domain.history.model.HistoryWithRelations
 import tachiyomi.domain.library.service.LibraryPreferences
 import tachiyomi.domain.manga.interactor.GetDuplicateLibraryManga
@@ -67,6 +69,7 @@ class HistoryViewModel(
     private val getNextChapters: GetNextChapters,
     private val libraryPreferences: LibraryPreferences,
     private val removeHistory: RemoveHistory,
+    private val upsertHistory: UpsertHistory,
     private val setMangaCategories: SetMangaCategories,
     private val updateManga: UpdateManga,
     private val sourceManager: SourceManager,
@@ -136,6 +139,17 @@ class HistoryViewModel(
     fun removeFromHistory(history: HistoryWithRelations) {
         viewModelScope.launch {
             removeHistory.await(history)
+        }
+    }
+
+    /**
+     * Puts back an entry removed a moment ago, at the time it was read, for the Undo on its snackbar.
+     */
+    fun restoreHistory(history: HistoryWithRelations) {
+        val readAt = history.readAt ?: return
+        viewModelScope.launch {
+            // The removal only clears the time it was read, so the reading time is still there: add none
+            upsertHistory.await(HistoryUpdate(chapterId = history.chapterId, readAt = readAt, sessionReadDuration = 0L))
         }
     }
 

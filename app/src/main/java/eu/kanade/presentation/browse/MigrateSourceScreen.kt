@@ -30,9 +30,10 @@ import eu.kanade.tachiyomi.util.system.copyToClipboard
 import mihon.icons.materialsymbols.MaterialSymbols
 import mihon.icons.materialsymbols.rounded.ArrowDownward
 import mihon.icons.materialsymbols.rounded.ArrowUpward
-import mihon.icons.materialsymbols.rounded.FlipToBack
+import mihon.icons.materialsymbols.rounded.Check
 import mihon.icons.materialsymbols.rounded.Numbers
 import mihon.icons.materialsymbols.rounded.SortByAlpha
+import mihon.icons.materialsymbols.roundedfilled.Warning
 import tachiyomi.domain.source.model.Source
 import tachiyomi.i18n.MR
 import tachiyomi.presentation.core.components.Badge
@@ -144,7 +145,7 @@ private fun MigrateSourceList(
                 JaCard(modifier = Modifier.fillMaxWidth()) {
                     Row(horizontalArrangement = Arrangement.spacedBy(MaterialTheme.padding.medium)) {
                         JaIconTile(
-                            icon = MaterialSymbols.Rounded.FlipToBack,
+                            icon = MaterialSymbols.RoundedFilled.Warning,
                             background = MaterialTheme.colorScheme.tertiaryContainer,
                             tint = MaterialTheme.colorScheme.onTertiaryContainer,
                         )
@@ -159,6 +160,27 @@ private fun MigrateSourceList(
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 modifier = Modifier.padding(top = 4.dp),
                             )
+                        }
+                    }
+                    // What happens next, so nothing about it feels risky
+                    Column(
+                        modifier = Modifier.padding(start = 52.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        listOf(
+                            MR.strings.migration_safe_confirm,
+                            MR.strings.migration_safe_carry,
+                            MR.strings.migration_safe_keep,
+                        ).forEach { line ->
+                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                Icon(
+                                    imageVector = MaterialSymbols.Rounded.Check,
+                                    contentDescription = null,
+                                    tint = MaterialTheme.colorScheme.primary,
+                                    modifier = Modifier.size(18.dp),
+                                )
+                                Text(text = stringResource(line), style = MaterialTheme.typography.bodyMedium)
+                            }
                         }
                     }
                     Button(
