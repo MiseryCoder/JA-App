@@ -40,8 +40,8 @@ android {
     defaultConfig {
         applicationId = "app.mihon"
 
-        versionCode = 48
-        versionName = "JA 1.8"
+        versionCode = 49
+        versionName = "JA 1.8.5"
 
         buildConfigField("boolean", "TELEMETRY_INCLUDED", "${Config.includeTelemetry}")
         buildConfigField("boolean", "UPDATER_ENABLED", "${Config.enableUpdater || jaGithubRepo.isNotEmpty()}")

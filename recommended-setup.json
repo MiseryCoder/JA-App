@@ -1,0 +1,37 @@
+{
+    "stores": [
+        {
+            "url": "https://github.com/keiyoushi/extensions/raw/repo/index.pb",
+            "name": "Keiyoushi"
+        },
+        {
+            "url": "https://raw.githubusercontent.com/keiyoushi/extensions/repo/index.pb",
+            "name": "Keiyoushi"
+        },
+        {
+            "url": "https://raw.githubusercontent.com/kitsumed/mihonyomi-extensions/releases/repo.json",
+            "name": "Mihonyomi Extensions"
+        }
+    ],
+    "extensions": [
+        { "pkgName": "eu.kanade.tachiyomi.extension.en.asurascans", "name": "Asura Scans", "lang": "en" },
+        { "pkgName": "eu.kanade.tachiyomi.extension.en.grimscans", "name": "Grim Scans", "lang": "en" },
+        { "pkgName": "eu.kanade.tachiyomi.extension.en.infernalvoidscans", "name": "Hive Scans", "lang": "en" },
+        { "pkgName": "eu.kanade.tachiyomi.extension.en.mangademon", "name": "Manga Demon", "lang": "en" },
+        { "pkgName": "eu.kanade.tachiyomi.extension.all.mangadex", "name": "MangaDex", "lang": "all" },
+        { "pkgName": "eu.kanade.tachiyomi.extension.en.mangabuddy", "name": "MangaK", "lang": "en" },
+        { "pkgName": "eu.kanade.tachiyomi.extension.en.mangakakalot", "name": "Mangakakalot", "lang": "en" },
+        { "pkgName": "eu.kanade.tachiyomi.extension.en.mangakakalotfun", "name": "Mangakakalot.fun", "lang": "en" },
+        { "pkgName": "eu.kanade.tachiyomi.extension.en.mangakatana", "name": "MangaKatana", "lang": "en" },
+        { "pkgName": "eu.kanade.tachiyomi.extension.en.manganelo", "name": "Manganato", "lang": "en" },
+        { "pkgName": "eu.kanade.tachiyomi.extension.en.mangapill", "name": "MangaPill", "lang": "en" },
+        { "pkgName": "eu.kanade.tachiyomi.extension.en.roliascan", "name": "Rolia Scan", "lang": "en" },
+        { "pkgName": "eu.kanade.tachiyomi.extension.en.setsuscans", "name": "Setsu Scans", "lang": "en" },
+        { "pkgName": "eu.kanade.tachiyomi.extension.en.valirscans", "name": "Valir Scans", "lang": "en" },
+        { "pkgName": "eu.kanade.tachiyomi.extension.en.shojoscans", "name": "Violet Scans", "lang": "en" },
+        { "pkgName": "eu.kanade.tachiyomi.extension.en.webtoonscan", "name": "WebtoonScan", "lang": "en" },
+        { "pkgName": "eu.kanade.tachiyomi.extension.en.webtoonxyz", "name": "WebtoonXYZ", "lang": "en" },
+        { "pkgName": "eu.kanade.tachiyomi.extension.en.zinmanga", "name": "Zinmanga", "lang": "en" },
+        { "pkgName": "eu.kanade.tachiyomi.extension.en.zinmanganet", "name": "Zinmanga.net", "lang": "en" }
+    ]
+}
